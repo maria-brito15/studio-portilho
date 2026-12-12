@@ -16,7 +16,7 @@ const ext = linkAttrs(cta);
       <p class="lead">Shampoos, máscaras e finalizadores que a nossa equipe usa e indica. Pergunte pelo ideal para o seu tipo de cabelo.</p>
       {brands.length > 0
         ? <ul class="cs__brands" aria-label="Marcas">{brands.map((b) => <li>{b}</li>)}</ul>
-        : <p class="ph-field">[ADICIONAR MARCAS DE COSMÉTICOS]</p>}
+        : null}
       <a class="btn" href={cta.href} {...ext}>Perguntar sobre produtos</a>
     </div>
   </div>

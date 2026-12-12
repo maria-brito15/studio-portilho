@@ -43,8 +43,9 @@ const ext = linkAttrs(cta);
   .hero__art { position: relative; margin-inline: calc(var(--gutter) * -1); background: var(--color-brand-black); }
   .hero__arch { width: 100%; aspect-ratio: 2000 / 1024; }
   .hero__arch :global(.hero__visual) { width: 100%; height: 100%; }
-  .hero__where { position: absolute; left: var(--gutter); bottom: 1rem; display: flex; gap: .6rem; align-items: flex-start; background: var(--color-gold-soft); color: var(--color-brand-black); padding: .7rem 1rem; font-size: .85rem; line-height: 1.35; margin: 0; max-width: 15rem; border-radius: 4px; }
-  .hero__ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .5rem; }
+  .hero__where { position: static; display: flex; gap: .6rem; align-items: flex-start; background: var(--color-gold-soft); color: var(--color-brand-black); padding: .7rem 1rem; font-size: .9rem; line-height: 1.35; margin: 0 var(--gutter); transform: translateY(-1rem); max-width: 18rem; border-radius: 4px; }
+  .hero__ctas { display: flex; flex-direction: column; align-self: stretch; gap: .9rem; margin-top: .5rem; }
+  .hero__ctas .btn { width: 100%; justify-content: center; }
   /* entrada do hero: CSS puro, sem esconder conteúdo se o JS falhar */
   .hero__title > span { display: block; animation: rise .9s var(--ease) both; }
   .hero__title .l1 { animation-delay: .05s; } .hero__title .l2 { animation-delay: .15s; } .hero__title .l3 { animation-delay: .25s; }
@@ -55,7 +56,7 @@ const ext = linkAttrs(cta);
   @keyframes rise { from { opacity: 0; transform: translateY(32px); } }
   @keyframes unmask { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 
-  @media (min-width: 48rem) { .hero__where { max-width: none; } }
+  @media (min-width: 48rem) { .hero__where { max-width: none; } .hero__ctas { flex-direction: row; flex-wrap: wrap; align-self: auto; } .hero__ctas .btn { width: auto; } }
 
   @media (min-width: 64rem) {
     .hero__title { font-size: clamp(6rem, 11.4vw, 10.5rem); }
@@ -63,6 +64,6 @@ const ext = linkAttrs(cta);
     .hero__title .l3 { padding-left: 2.8em; }
     .hero__copy .lead { max-width: 34rem; }
     .hero__art { margin: 0 0 3rem; border-radius: 4px; overflow: hidden; }
-    .hero__where { left: 1.5rem; bottom: 1.5rem; }
+    .hero__where { position: absolute; left: 1.5rem; bottom: 1.5rem; margin: 0; transform: none; }
   }
 </style>

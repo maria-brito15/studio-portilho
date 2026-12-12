@@ -45,7 +45,7 @@
 .on-dark .btn-line, .on-wine .btn-line { color: var(--text-on-dark); border-color: var(--color-ivory); }
 .on-dark .btn-line:hover, .on-wine .btn-line:hover { background: var(--color-ivory); color: var(--color-brand-black); }
 
-.arrow-link { display: inline-flex; align-items: center; gap: .55rem; font-family: var(--font-sans); font-weight: 700; font-size: 1rem; color: var(--link); text-decoration: none; padding-block: .35rem; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat; transition: background-size .3s var(--ease), gap .3s var(--ease); }
+.arrow-link { display: inline-flex; align-items: center; gap: .55rem; font-family: var(--font-sans); font-weight: 700; font-size: 1rem; color: var(--link); text-decoration: none; min-height: 2.75rem; padding-block: .35rem; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat; transition: background-size .3s var(--ease), gap .3s var(--ease); }
 .arrow-link:hover { background-size: 0 2px; gap: .9rem; }
 .on-dark .arrow-link, .on-wine .arrow-link { color: var(--link-on-dark); }
 
