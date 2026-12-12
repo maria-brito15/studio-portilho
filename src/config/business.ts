@@ -16,7 +16,7 @@ export const business: Business = {
   postalCode: '30180-120',
 
   // [PREENCHER NÚMERO DO WHATSAPP] — somente dígitos, com 55 + DDD. Ex.: "5531912345678"
-  whatsappNumber: '',
+  whatsappNumber: '553171173280',
 
   // Perfil oficial do Studio no Instagram
   instagramUrl: 'https://www.instagram.com/studioportilho/',
