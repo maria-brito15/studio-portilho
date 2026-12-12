@@ -35,7 +35,7 @@ Tudo abaixo hoje aparece como composição gráfica da marca ou campo `[ADICIONA
 - `[ADICIONAR NOME DO PROFISSIONAL]`, função e foto. Lista vazia = bloco oculto.
 
 ## 6. Depoimentos e avaliações (`src/data/testimonials.ts`)
-- `[ADICIONAR DEPOIMENTO REAL]` com autorização, nome e origem. Não há notas/estrelas.
+- 4 avaliações públicas do Google aplicadas (Henrique Baião, Thiago Oliveira, Luciana Lanza, Henriqueta Sanches). Confirmar com cada pessoa se aceita o uso do nome no site. Sem notas/estrelas e sem `aggregateRating` no SEO, pois a nota média não foi informada.
 
 ## 7. Cosméticos
 - `[ADICIONAR MARCAS DE COSMÉTICOS]` — linha pendente na seção Cosméticos (`Cosmetics.astro`) e fotos reais dos produtos.

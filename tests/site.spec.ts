@@ -89,9 +89,11 @@ test('CTAs: rótulos contextuais e destinos válidos (sem "Como chegar")', async
   if (!hasWa) await expect(page.locator('[data-bar]')).toHaveCount(0);
 });
 
-test('seções sem dados exibem campos a preencher', async ({ page }) => {
+test('depoimentos reais e seção de cosméticos visível', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#depoimentos')).toContainText('[ADICIONAR DEPOIMENTO REAL]');
+  // depoimentos reais (avaliações do Google) no lugar dos campos a preencher
+  await expect(page.locator('#depoimentos blockquote')).toHaveCount(4);
+  await expect(page.locator('#depoimentos')).not.toContainText('[ADICIONAR');
   await expect(page.locator('#cosmeticos')).toBeVisible();
 });
 

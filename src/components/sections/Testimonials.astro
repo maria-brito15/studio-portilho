@@ -7,7 +7,7 @@ const real = testimonials.length > 0;
 <section id="depoimentos" class="block on-wine" aria-labelledby="dep-title">
   <div class="wrap">
     <h2 id="dep-title" class="h2 dp-title" data-split>Quem conhece, <em>compartilha.</em></h2>
-    <ul class="dp">
+    <ul class="dp" data-real={real ? "true" : undefined}>
       {real
         ? testimonials.map((t, i) => (
             <li class="dp-item" style={`--o:${i % 3}`}>
@@ -34,5 +34,9 @@ const real = testimonials.length > 0;
   .dp-more { margin: clamp(2rem, 4vw, 3.5rem) 0 0; }
   .dp-by { margin: 0; font-size: .95rem; }
   .dp-empty .ph-field { align-self: flex-start; color: var(--color-gold-soft); }
+  .dp[data-real] blockquote p { font-size: clamp(1.45rem, 2vw, 1.95rem); line-height: 1.18; }
+  .dp[data-real] .dp-by { font-size: 1rem; color: var(--text-secondary-on-dark); }
+  .dp[data-real] .dp-by strong { color: var(--color-gold-soft); }
+  @media (min-width: 56rem) { .dp[data-real] { grid-template-columns: repeat(2, 1fr); column-gap: clamp(2.5rem, 6vw, 6rem); row-gap: 3rem; } .dp[data-real] .dp-item { margin-top: 0; min-height: 0; } }
   @media (min-width: 56rem) { .dp-item { min-height: 12rem; } .dp { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } .dp-item { margin-top: calc(var(--o) * 2.5rem); } }
 </style>
