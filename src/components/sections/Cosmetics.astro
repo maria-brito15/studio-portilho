@@ -1,10 +1,11 @@
 ---
 import { business, messages } from '../../config/business';
 import { slots } from '../../data/images';
-import { whatsappHref, hasWhatsApp, serviceCta } from '../../utils/whatsapp';
+import { contactLink, linkAttrs } from '../../utils/whatsapp';
 import Visual from '../graphics/Visual.astro';
 const brands = business.cosmeticsBrands;
-const ext = hasWhatsApp ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+const cta = contactLink(messages.cosmetics);
+const ext = linkAttrs(cta);
 ---
 <section id="cosmeticos" class="block cs" aria-labelledby="cos-title">
   <div class="wrap cs__in">
@@ -16,7 +17,7 @@ const ext = hasWhatsApp ? { target: '_blank', rel: 'noopener noreferrer' } : {};
       {brands.length > 0
         ? <ul class="cs__brands" aria-label="Marcas">{brands.map((b) => <li>{b}</li>)}</ul>
         : <p class="ph-field">[ADICIONAR MARCAS DE COSMÉTICOS]</p>}
-      <a class="btn" href={whatsappHref(messages.cosmetics)} {...ext}>{serviceCta('Consultar disponibilidade')}</a>
+      <a class="btn" href={cta.href} {...ext}>Consultar disponibilidade</a>
     </div>
   </div>
 </section>
@@ -26,6 +27,6 @@ const ext = hasWhatsApp ? { target: '_blank', rel: 'noopener noreferrer' } : {};
   .cs__copy { display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
   .cs__art { border-radius: 4px; overflow: hidden; }
   .cs__brands { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .cs__brands li { border: 2px solid var(--color-plum); padding: .3rem .9rem; font-weight: 700; border-radius: 4px; }
+  .cs__brands li { border: 2px solid var(--color-brand-black); padding: .3rem .9rem; font-weight: 700; border-radius: 4px; }
   @media (min-width: 64rem) { .cs__in { grid-template-columns: 5fr 6fr; column-gap: 6rem; } }
 </style>

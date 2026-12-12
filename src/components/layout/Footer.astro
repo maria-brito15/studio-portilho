@@ -1,12 +1,17 @@
 ---
-import { business, mapsLink } from '../../config/business';
+import { business, mapsLink, messages } from '../../config/business';
+import { contactLink, linkAttrs } from '../../utils/whatsapp';
 const year = new Date().getFullYear();
+const cta = contactLink(messages.booking);
 const nav = [['Serviços', '#servicos'], ['Portfólio', '#portfolio'], ['Sobre', '#sobre'], ['Contato', '#contato']];
 ---
 <footer class="ft on-dark">
   <div class="wrap">
     <div class="ft__row">
-      <p class="ft__tag">{business.tagline}</p>
+      <div class="ft__lead">
+        <p class="ft__tag">{business.tagline}</p>
+        <a class="btn" href={cta.href} {...linkAttrs(cta)}>Agende seu horário</a>
+      </div>
       <nav aria-label="Rodapé"><ul>{nav.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul></nav>
       <address>
         <a href={mapsLink} target="_blank" rel="noopener noreferrer">{business.address}<br />{business.neighborhood}, {business.city} - {business.state}<br />CEP {business.postalCode}</a>
@@ -23,12 +28,13 @@ const nav = [['Serviços', '#servicos'], ['Portfólio', '#portfolio'], ['Sobre',
 <style>
   .ft { padding-block: 4.5rem 6.5rem; overflow: clip; }
   .ft__row { display: grid; gap: 2.5rem; }
-  .ft__tag { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-h3); letter-spacing: -.045em; color: var(--color-butter); margin: 0; max-width: 12ch; line-height: 1; }
+  .ft__lead { display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+  .ft__tag { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); color: var(--color-gold-soft); margin: 0; max-width: 12ch; line-height: 1; }
   .ft ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
-  .ft a { text-decoration: none; } .ft a:hover { color: var(--color-butter); }
+  .ft a { text-decoration: none; } .ft a:hover { color: var(--color-gold-soft); }
   address { font-style: normal; display: flex; flex-direction: column; gap: .9rem; line-height: 1.6; }
-  .ft__mark { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: -.07em; font-size: 10.6vw; line-height: .8; margin: 3rem 0 2rem -.02em; color: color-mix(in srgb, var(--color-coral) 70%, var(--color-plum)); user-select: none; white-space: nowrap; }
-  .ft__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: .9rem; color: color-mix(in srgb, var(--color-porcelain) 75%, transparent); }
+  .ft__mark { font-family: var(--font-display); font-weight: 600; letter-spacing: -.02em; font-size: 15.5vw; line-height: .8; margin: 3rem 0 2rem -.02em; color: color-mix(in srgb, var(--color-gold) 62%, var(--color-brand-black)); user-select: none; white-space: nowrap; }
+  .ft__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: .9rem; color: color-mix(in srgb, var(--color-ivory) 75%, transparent); }
   .ft__bottom p { margin: 0; }
   @media (min-width: 56rem) { .ft__row { grid-template-columns: 1.4fr 1fr 1.2fr; } .ft { padding-bottom: 3rem; } .ft__mark { } }
 </style>

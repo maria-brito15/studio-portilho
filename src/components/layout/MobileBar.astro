@@ -1,15 +1,15 @@
 ---
 import { MessageCircle } from '@lucide/astro';
 import { messages } from '../../config/business';
-import { hasWhatsApp, whatsappHref } from '../../utils/whatsapp';
+import { hasWhatsApp, buildWhatsAppUrl } from '../../utils/whatsapp';
 ---
 {hasWhatsApp && (
   <div class="mb" data-bar>
-    <a class="btn" href={whatsappHref(messages.booking)} target="_blank" rel="noopener noreferrer"><MessageCircle size={20} stroke-width={2.2} aria-hidden="true" /> Agendar pelo WhatsApp</a>
+    <a class="btn" href={buildWhatsAppUrl(messages.booking) ?? '#contato'} target="_blank" rel="noopener noreferrer"><MessageCircle size={20} stroke-width={2.2} aria-hidden="true" /> Agendar</a>
   </div>
 )}
 <style>
-  .mb { position: fixed; inset: auto 0 0 0; z-index: 40; padding: .75rem var(--gutter) calc(.75rem + env(safe-area-inset-bottom)); background: var(--color-porcelain); border-top: 2px solid var(--color-plum); transform: translateY(110%); transition: transform .4s var(--ease); }
+  .mb { position: fixed; inset: auto 0 0 0; z-index: 40; padding: .75rem var(--gutter) calc(.75rem + env(safe-area-inset-bottom)); background: var(--color-ivory); border-top: 2px solid var(--color-brand-black); transform: translateY(110%); transition: transform .4s var(--ease); }
   .mb[data-visible='true'] { transform: none; }
   .mb .btn { width: 100%; }
   @media (min-width: 64rem) { .mb { display: none; } }

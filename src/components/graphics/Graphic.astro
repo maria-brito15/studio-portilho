@@ -14,59 +14,59 @@ const strands = (n: number, amp: number, phase = 0, y0 = 0, y1 = H) =>
   });
 const heroLines = strands(24, 70, 0.4);
 const hairLines = strands(36, 55, 1.2);
-const colors = ['#E8614D', '#EBCB68', '#F4EEE7'];
+const colors = ['var(--color-gold)', 'var(--color-gold-soft)', 'var(--color-ivory)'];
 ---
 <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   {variant === 'hero' && (<>
-    <rect width={W} height={H} fill="#56253A" />
-    <circle cx="110" cy="360" r="200" fill="#321923" />
-    <circle cx="285" cy="150" r="108" fill="#E8614D" />
-    <circle cx="335" cy="345" r="30" fill="#EBCB68" />
-    <g fill="none" stroke="#F4EEE7" stroke-width="1.4" stroke-opacity=".55" stroke-linecap="round">
+    <rect width={W} height={H} style="fill:var(--color-charcoal)" />
+    <circle cx="110" cy="360" r="200" style="fill:var(--color-brand-black)" />
+    <circle cx="285" cy="150" r="108" style="fill:var(--color-gold)" />
+    <circle cx="335" cy="345" r="30" style="fill:var(--color-gold-soft)" />
+    <g fill="none" style="stroke:var(--color-ivory)" stroke-width="1.4" stroke-opacity=".55" stroke-linecap="round">
       {heroLines.map((d, i) => <path d={d} pathLength="1" style={`stroke-dasharray:1;animation:draw 2.2s var(--ease) ${0.3 + i * 0.04}s both`} />)}
     </g>
   </>)}
   {variant === 'hair' && (<>
-    <rect width={W} height={H} fill="#321923" />
+    <rect width={W} height={H} style="fill:var(--color-brand-black)" />
     <g fill="none" stroke-width="2.2" stroke-linecap="round">
-      {hairLines.map((d, i) => <path d={d} stroke={colors[i % 3]} stroke-opacity={i % 3 === 2 ? 0.55 : 0.95} />)}
+      {hairLines.map((d, i) => <path d={d} style={`stroke:${colors[i % 3]}`} stroke-opacity={i % 3 === 2 ? 0.55 : 0.95} />)}
     </g>
   </>)}
   {variant === 'brows' && (<>
-    <rect width={W} height={H} fill="#321923" />
-    <circle cx="300" cy="120" r="64" fill="#EBCB68" />
-    <g fill="none" stroke="#E8614D" stroke-width="26" stroke-linecap="round">
+    <rect width={W} height={H} style="fill:var(--color-brand-black)" />
+    <circle cx="300" cy="120" r="64" style="fill:var(--color-gold-soft)" />
+    <g fill="none" style="stroke:var(--color-gold)" stroke-width="26" stroke-linecap="round">
       <path d="M50 330 Q140 210 240 270" />
       <path d="M170 410 Q265 300 360 365" />
     </g>
   </>)}
   {variant === 'nails' && (<>
-    <rect width={W} height={H} fill="#56253A" />
+    <rect width={W} height={H} style="fill:var(--color-charcoal)" />
     <g>
-      <rect x="95" y="205" width="52" height="130" rx="26" fill="#E8614D" />
-      <rect x="157" y="165" width="52" height="150" rx="26" fill="#EBCB68" />
-      <rect x="219" y="190" width="52" height="140" rx="26" fill="#F4EEE7" />
-      <rect x="281" y="235" width="44" height="105" rx="22" fill="#E8614D" />
+      <rect x="95" y="205" width="52" height="130" rx="26" style="fill:var(--color-gold)" />
+      <rect x="157" y="165" width="52" height="150" rx="26" style="fill:var(--color-gold-soft)" />
+      <rect x="219" y="190" width="52" height="140" rx="26" style="fill:var(--color-ivory)" />
+      <rect x="281" y="235" width="44" height="105" rx="22" style="fill:var(--color-gold)" />
     </g>
   </>)}
   {variant === 'cosmetics' && (<>
-    <rect width={W} height={H} fill="#56253A" />
-    <circle cx="272" cy="238" r="72" fill="#E8614D" />
-    <rect x="100" y="198" width="70" height="152" rx="14" fill="#F4EEE7" />
-    <rect x="120" y="166" width="30" height="38" rx="7" fill="#EBCB68" />
-    <rect x="196" y="268" width="140" height="82" rx="16" fill="#EBCB68" />
-    <rect x="190" y="244" width="152" height="32" rx="9" fill="#321923" />
+    <rect width={W} height={H} style="fill:var(--color-charcoal)" />
+    <circle cx="272" cy="238" r="72" style="fill:var(--color-gold)" />
+    <rect x="100" y="198" width="70" height="152" rx="14" style="fill:var(--color-ivory)" />
+    <rect x="120" y="166" width="30" height="38" rx="7" style="fill:var(--color-gold-soft)" />
+    <rect x="196" y="268" width="140" height="82" rx="16" style="fill:var(--color-gold-soft)" />
+    <rect x="190" y="244" width="152" height="32" rx="9" style="fill:var(--color-brand-black)" />
   </>)}
   {variant === 'ambient' && (<>
-    <rect width={W} height={H} fill="#EBCB68" />
-    <path d="M80 500 V220 a120 120 0 0 1 240 0 V500 Z" fill="#321923" />
-    <path d="M130 500 V230 a70 70 0 0 1 140 0 V500 Z" fill="#E8614D" />
-    <circle cx="200" cy="320" r="26" fill="#F4EEE7" />
+    <rect width={W} height={H} style="fill:var(--color-gold-soft)" />
+    <path d="M80 500 V220 a120 120 0 0 1 240 0 V500 Z" style="fill:var(--color-brand-black)" />
+    <path d="M130 500 V230 a70 70 0 0 1 140 0 V500 Z" style="fill:var(--color-gold)" />
+    <circle cx="200" cy="320" r="26" style="fill:var(--color-ivory)" />
   </>)}
   {variant === 'team' && (<>
-    <rect width={W} height={H} fill="#E8614D" />
-    <circle cx="140" cy="270" r="150" fill="#321923" />
-    <circle cx="290" cy="190" r="86" fill="#F4EEE7" />
-    <circle cx="300" cy="390" r="46" fill="#EBCB68" />
+    <rect width={W} height={H} style="fill:var(--color-gold)" />
+    <circle cx="140" cy="270" r="150" style="fill:var(--color-brand-black)" />
+    <circle cx="290" cy="190" r="86" style="fill:var(--color-ivory)" />
+    <circle cx="300" cy="390" r="46" style="fill:var(--color-gold-soft)" />
   </>)}
 </svg>

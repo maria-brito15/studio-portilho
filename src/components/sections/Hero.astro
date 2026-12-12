@@ -1,11 +1,11 @@
 ---
 import { MapPin } from '@lucide/astro';
-import { business } from '../../config/business';
+import { business, messages } from '../../config/business';
 import { slots } from '../../data/images';
-import { bookingCta } from '../../utils/whatsapp';
+import { contactLink, linkAttrs } from '../../utils/whatsapp';
 import Visual from '../graphics/Visual.astro';
-const cta = bookingCta();
-const ext = cta.external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+const cta = contactLink(messages.booking);
+const ext = linkAttrs(cta);
 ---
 <section id="inicio" class="hero" aria-labelledby="hero-title">
   <div class="wrap hero__stage">
@@ -18,8 +18,8 @@ const ext = cta.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
       </h1>
       <p class="lead" data-hero-in>Cabelo feminino, masculino e infantil, sobrancelhas, mãos e pés e cosméticos. Um espaço para valorizar o seu estilo.</p>
       <div class="hero__ctas" data-hero-in>
-        <a href={cta.href} class="btn" {...ext}>{cta.label}</a>
-        <a href="#servicos" class="btn btn-line">Ver os serviços</a>
+        <a href={cta.href} class="btn" {...ext}>Agende seu horário</a>
+        <a href="#servicos" class="btn btn-line">Conheça nossos serviços</a>
       </div>
     </div>
     <div class="hero__art">
@@ -35,15 +35,15 @@ const ext = cta.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
 </section>
 
 <style>
-  .hero { background: var(--color-porcelain); color: var(--color-plum); padding-top: var(--header-h); position: relative; overflow: clip; }
+  .hero { background: var(--color-ivory); color: var(--color-brand-black); padding-top: var(--header-h); position: relative; overflow: clip; }
   .hero__stage { display: flex; flex-direction: column-reverse; }
-  .hero__copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; padding-block: 2rem 3rem; }
-  .hero__title { font-size: var(--fs-hero); font-weight: 800; text-transform: uppercase; letter-spacing: -.055em; line-height: .86; display: flex; flex-direction: column; margin-block: .25rem; }
-  .hero__title .l3 { color: var(--color-coral); }
-  .hero__art { position: relative; margin-inline: calc(var(--gutter) * -1); background: var(--color-plum); padding: 1.5rem var(--gutter) 0; display: flex; justify-content: center; }
-  .hero__arch { width: min(78%, 22rem); aspect-ratio: 4 / 5; }
+  .hero__copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; padding-block: 1.5rem 3rem; }
+  .hero__title { font-size: var(--fs-hero); font-weight: 700; letter-spacing: -.02em; line-height: .88; display: flex; flex-direction: column; margin-block: .25rem; }
+  .hero__title .l3 { color: var(--accent-ink); font-style: italic; font-weight: 500; }
+  .hero__art { position: relative; margin-inline: calc(var(--gutter) * -1); background: var(--color-brand-black); padding: 1.5rem var(--gutter) 0; display: flex; justify-content: center; }
+  .hero__arch { width: min(66%, 18.5rem); aspect-ratio: 4 / 5; }
   .hero__arch :global(.hero__visual) { width: 100%; height: 100%; }
-  .hero__where { position: absolute; left: var(--gutter); bottom: 1rem; display: flex; gap: .6rem; align-items: flex-start; background: var(--color-butter); color: var(--color-plum); padding: .7rem 1rem; font-size: .85rem; line-height: 1.35; margin: 0; max-width: 15rem; border-radius: 4px; }
+  .hero__where { position: absolute; left: var(--gutter); bottom: 1rem; display: flex; gap: .6rem; align-items: flex-start; background: var(--color-gold-soft); color: var(--color-brand-black); padding: .7rem 1rem; font-size: .85rem; line-height: 1.35; margin: 0; max-width: 15rem; border-radius: 4px; }
   .hero__ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .5rem; }
   .hero__art { align-items: flex-end; }
   /* entrada do hero: CSS puro, sem esconder conteúdo se o JS falhar */
@@ -59,11 +59,11 @@ const ext = cta.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
   @media (min-width: 48rem) { .hero__arch { width: min(56%, 26rem); } .hero__where { max-width: none; } }
 
   @media (min-width: 64rem) {
-    .hero { background: linear-gradient(90deg, var(--color-porcelain) 0 58%, var(--color-plum) 58% 100%); }
-    .hero__title { font-size: clamp(5rem, 7.8vw, 7rem); }
+    .hero { background: linear-gradient(90deg, var(--color-ivory) 0 58%, var(--color-brand-black) 58% 100%); }
+    .hero__title { font-size: clamp(6rem, 11.4vw, 10.5rem); }
     .hero__stage { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; align-items: end; min-height: calc(min(100svh, 56rem) - var(--header-h)); padding-top: 0; }
     .hero__copy { grid-column: 1 / 8; grid-row: 1; padding-block: 3rem; align-self: center; }
-    .hero__title .l3 { padding-left: 3ch; }
+    .hero__title .l3 { padding-left: 2.8em; }
     .hero__art { grid-column: 8 / 13; grid-row: 1; background: transparent; margin: 0; padding: 0; align-self: end; justify-content: flex-end; }
     .hero__arch { width: 100%; max-width: none; aspect-ratio: 4 / 5; max-height: calc(min(100svh, 56rem) - var(--header-h) - 3rem); margin-right: 0; }
     .hero__where { left: -3.5rem; bottom: 3rem; }

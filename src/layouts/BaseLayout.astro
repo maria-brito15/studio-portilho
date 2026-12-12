@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
 import { business } from '../config/business';
-import syne from '../assets/fonts/syne-latin-wght-normal.woff2?url';
+import cormorant from '../assets/fonts/cormorant-garamond-latin-wght-normal.woff2?url';
+import cormorantItalic from '../assets/fonts/cormorant-garamond-latin-wght-italic.woff2?url';
 import dmsans from '../assets/fonts/dm-sans-latin-wght-normal.woff2?url';
 
 const title = 'Studio Portilho Hair Beauty | Salão de Beleza em Lourdes, BH';
@@ -35,10 +36,11 @@ if (business.openingHours) ld.openingHours = business.openingHours.map((h) => `$
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#F4EEE7" />
+    <meta name="theme-color" content="#F7F3ED" />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" as="font" type="font/woff2" href={syne} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={cormorant} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={cormorantItalic} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={dmsans} crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />

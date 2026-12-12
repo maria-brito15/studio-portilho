@@ -54,13 +54,39 @@ test('menu mobile abre, navega e fecha', async ({ page }) => {
   await expect(page).toHaveURL(/#sobre$/);
 });
 
-test('sem WhatsApp configurado, CTAs não prometem agendamento nem geram link falso', async ({ page }) => {
+const IG = 'https://www.instagram.com/studioportilho/';
+
+test('CTAs: rótulos contextuais e destinos válidos (sem "Como chegar")', async ({ page }) => {
   await page.goto('/');
-  if ((await page.locator('a[href*="wa.me"]').count()) === 0) {
-    await expect(page.locator('.hd__cta')).toHaveAttribute('href', '#contato');
-    await expect(page.locator('.hd__cta')).toHaveText('Como chegar');
-    await expect(page.locator('[data-bar]')).toHaveCount(0);
+  await expect(page.locator('body')).not.toContainText('Como chegar');
+
+  const hasWa = (await page.locator('a[href*="wa.me"]').count()) > 0;
+  // Destino de contato: WhatsApp quando configurado; senão Instagram oficial (nunca link quebrado).
+  const contactHref = async (loc: ReturnType<typeof page.locator>) => (await loc.first().getAttribute('href')) ?? '';
+  const isContact = (h: string) => (hasWa ? h.startsWith('https://wa.me/') : h === IG);
+
+  const ctas = [
+    page.locator('.hd__cta'),
+    page.getByRole('link', { name: 'Agende seu horário' }).first(),
+    page.getByRole('link', { name: 'Agendar cabelo' }),
+    page.getByRole('link', { name: 'Agendar sobrancelhas' }),
+    page.getByRole('link', { name: 'Agendar mãos e pés' }),
+    page.getByRole('link', { name: 'Consultar produtos' }),
+    page.getByRole('link', { name: 'Quero um visual assim' }),
+    page.getByRole('link', { name: 'Fale com nossa equipe' }),
+    page.getByRole('link', { name: 'Consultar disponibilidade' }),
+    page.getByRole('link', { name: 'Quero agendar meu horário' }),
+  ];
+  for (const c of ctas) {
+    expect(await c.count()).toBeGreaterThan(0);
+    expect(isContact(await contactHref(c))).toBe(true);
   }
+  await expect(page.locator('.hd__cta')).toHaveText('Agendar horário');
+  await expect(page.getByRole('link', { name: 'Conheça nossos serviços' })).toHaveAttribute('href', '#servicos');
+  await expect(page.getByRole('link', { name: 'Ver endereço no mapa' })).toHaveAttribute('href', /google\.com\/maps/);
+  await expect(page.getByRole('link', { name: 'Veja mais no Instagram' })).toHaveAttribute('href', IG);
+  // Barra fixa do mobile só existe com WhatsApp configurado
+  if (!hasWa) await expect(page.locator('[data-bar]')).toHaveCount(0);
 });
 
 test('seções sem dados exibem campos a preencher', async ({ page }) => {

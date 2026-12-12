@@ -1,7 +1,12 @@
 @font-face {
-  font-family: 'Syne';
-  src: url('../assets/fonts/syne-latin-wght-normal.woff2') format('woff2');
-  font-weight: 400 800; font-style: normal; font-display: swap;
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/cormorant-garamond-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/cormorant-garamond-latin-wght-italic.woff2') format('woff2');
+  font-weight: 300 700; font-style: italic; font-display: swap;
 }
 @font-face {
   font-family: 'DM Sans';
@@ -9,34 +14,72 @@
   font-weight: 100 1000; font-style: normal; font-display: swap;
 }
 
+/* ── Paleta da marca (identidade preto · marfim · dourado) ───────────────── */
 @theme {
-  /* superfícies claras (65–70%) */
-  --color-porcelain: #F4EEE7;
-  --color-white: #FFFFFF;
-  /* superfícies escuras (20–25%) */
-  --color-plum: #321923;
-  --color-wine: #56253A;
-  /* destaques (5–10%): coral = ação, manteiga = detalhe */
-  --color-coral: #E8614D;
-  --color-butter: #EBCB68;
-  /* apoio para texto secundário sobre porcelana (AA) */
-  --color-plum-soft: #5E4651;
-  --color-sand: #E7DDD1;
+  --color-brand-black: #101012;   /* identidade principal */
+  --color-charcoal: #242225;      /* superfície escura secundária */
+  --color-ivory: #F7F3ED;         /* fundo claro */
+  --color-brand-white: #FFFFFF;
+  --color-gold: #B99A63;          /* champagne: ações e detalhes */
+  --color-gold-soft: #D7C49C;     /* champagne claro */
+  --color-muted: #A59C94;         /* cinza quente (texto secundário sobre escuro) */
+  /* derivadas para garantir contraste AA sobre superfícies claras */
+  --color-gold-ink: #85662F;      /* dourado para TEXTO sobre marfim (4,8:1) */
+  --color-ink-soft: #5C554E;      /* texto secundário sobre marfim (6,6:1) */
+  --color-sand: #EDE6DB;          /* marfim elevado */
 
-  --font-display: 'Syne', 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, serif;
   --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 :root {
+  /* ── Tokens semânticos ─────────────────────────────────────────────────── */
+  --bg-light: var(--color-ivory);
+  --bg-light-alt: var(--color-sand);
+  --bg-dark: var(--color-brand-black);
+  --bg-dark-alt: var(--color-charcoal);
+  --surface-raised: var(--color-brand-white);
+  --surface-raised-dark: var(--color-charcoal);
+
+  --text: var(--color-brand-black);
+  --text-secondary: var(--color-ink-soft);
+  --text-on-dark: var(--color-ivory);
+  --text-secondary-on-dark: color-mix(in srgb, var(--color-ivory) 80%, transparent);
+  --text-muted-on-dark: var(--color-muted);
+
+  --border: var(--color-brand-black);
+  --border-subtle: color-mix(in srgb, var(--color-brand-black) 18%, transparent);
+  --border-on-dark: color-mix(in srgb, var(--color-ivory) 22%, transparent);
+
+  --link: var(--color-brand-black);
+  --link-on-dark: var(--color-gold-soft);
+
+  --action: var(--color-gold);                 /* ação primária */
+  --action-text: var(--color-brand-black);
+  --action-hover: var(--color-gold-soft);      /* estado de interação */
+  --action-border: var(--color-brand-black);
+  --action-shadow: var(--color-brand-black);
+  --action-secondary-border: var(--color-brand-black);   /* ação secundária (contorno) */
+  --action-secondary-hover-bg: var(--color-brand-black);
+  --action-secondary-hover-text: var(--color-ivory);
+
+  --accent: var(--color-gold);                 /* destaque dourado sobre escuro */
+  --accent-ink: var(--color-gold-ink);         /* destaque dourado sobre claro (texto) */
+  --focus: var(--color-gold-ink);
+  --focus-on-dark: var(--color-gold);
+
+  /* Assinatura do logotipo do Instagram (uso mínimo: ponto da marca) */
+  --gradient-signature: linear-gradient(135deg, #F4C542 0%, #F28C28 35%, #E4527A 70%, #B5379A 100%);
+
   --gutter: clamp(1.25rem, 4.2vw, 3.5rem);
   --container: 1440px;
   --section-y: clamp(4.5rem, 10vw, 9.5rem);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --header-h: 72px;
 
-  /* escala tipográfica */
-  --fs-hero: clamp(3rem, 12.4vw, 5.5rem);
-  --fs-h2: clamp(2.3rem, 5.4vw, 5rem);
-  --fs-h3: clamp(1.6rem, 2.6vw, 2.4rem);
+  /* escala tipográfica (serifada exige tamanhos maiores para o mesmo impacto) */
+  --fs-hero: clamp(3.2rem, 13vw, 7rem);
+  --fs-h2: clamp(2.7rem, 6.6vw, 6rem);
+  --fs-h3: clamp(2rem, 3.4vw, 3.2rem);
   --fs-lead: clamp(1.08rem, 1.5vw, 1.3rem);
 }

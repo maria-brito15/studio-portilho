@@ -10,7 +10,11 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const lock = (on: boolean) => { document.documentElement.style.overflow = on ? 'hidden' : ''; };
 
 // ---------- Filtro ----------
+const pfCta = document.querySelector<HTMLAnchorElement>('[data-pf-cta]');
+const pfHrefs: Record<string, string> | null = pfCta?.dataset.hrefs ? JSON.parse(pfCta.dataset.hrefs) : null;
+
 async function filter(cat: string) {
+  if (pfCta && pfHrefs?.[cat]) pfCta.href = pfHrefs[cat];
   chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === cat)));
   const hide = items.filter((i) => cat !== 'todos' && i.dataset.cat !== cat && !i.hidden);
   const show = items.filter((i) => (cat === 'todos' || i.dataset.cat === cat));

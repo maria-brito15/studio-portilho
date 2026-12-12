@@ -15,7 +15,7 @@ Tudo abaixo hoje aparece como composição gráfica da marca ou campo `[ADICIONA
 | Cosméticos | Seção Cosméticos | `cosmeticos.jpg` | 5:6, ≥ 1200px |
 | Portfólio | Galeria | `src/data/gallery.ts` → `file` (pasta `src/assets/images/gallery/`) | Verticais 2:3 / 4:5, quadradas e 4:3, ≥ 1200px; só trabalhos autorizados. Com ao menos 1 foto, só itens com foto aparecem |
 | Imagem OG (compartilhamento) | Redes sociais | a criar + meta em `BaseLayout.astro` | 1200×630 |
-| Logotipo oficial | Header/footer (hoje wordmark em texto) | `Header.astro`, `Footer.astro` | SVG |
+| Logotipo oficial (branco sobre preto, com a assinatura em degradê) | Header/footer (hoje wordmark tipográfico provisório em Cormorant) | `Header.astro`, `Footer.astro` | SVG |
 
 ## 2. Informações comerciais
 - Domínio definitivo (canonical/sitemap) → variável `SITE_URL` / Netlify.
@@ -23,7 +23,7 @@ Tudo abaixo hoje aparece como composição gráfica da marca ou campo `[ADICIONA
 
 ## 3. Contatos e redes sociais (`src/config/business.ts`)
 - `[PREENCHER NÚMERO DO WHATSAPP]` → `whatsappNumber` (ativa todos os botões e o JSON-LD `telephone`).
-- `[PREENCHER LINK DO INSTAGRAM]` → `instagramUrl` (footer, contato, JSON-LD `sameAs`).
+- Instagram: configurado (`https://www.instagram.com/studioportilho/`). Hoje é o destino dos CTAs enquanto não houver WhatsApp.
 
 ## 4. Serviços e preços (`src/data/services.ts`)
 - `[ADICIONAR DESCRIÇÃO DO SERVIÇO]` detalhada, se desejado, e procedimentos específicos confirmados.
