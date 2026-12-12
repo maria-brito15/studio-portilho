@@ -1,0 +1,52 @@
+---
+import { ChevronLeft, ChevronRight } from '@lucide/astro';
+import { studioShots } from '../../data/studio';
+import Visual from '../graphics/Visual.astro';
+---
+<section id="espaco" class="block on-dark sc" aria-labelledby="espaco-title">
+  <div class="wrap">
+    <div class="sc__head">
+      <div>
+        <p class="kicker">O espaço</p>
+        <h2 id="espaco-title" class="h2" data-split>Por dentro do <em>Studio.</em></h2>
+        <p class="lead">O dia a dia do Studio Portilho, em Lourdes: o ambiente, a equipe e o cuidado em cada atendimento.</p>
+      </div>
+      <div class="sc__ctrl" data-sc-ctrl>
+        <button type="button" class="sc__btn" data-sc-prev aria-label="Fotos anteriores"><ChevronLeft size={26} stroke-width={2} aria-hidden="true" /></button>
+        <button type="button" class="sc__btn" data-sc-next aria-label="Próximas fotos"><ChevronRight size={26} stroke-width={2} aria-hidden="true" /></button>
+      </div>
+    </div>
+    <div class="sc__track" data-sc-track role="region" aria-roledescription="carrossel" aria-label="Fotos do Studio Portilho" tabindex="0">
+      <ul class="sc__list">
+        {studioShots.map((s, i) => (
+          <li class="sc__item" aria-label={`Foto ${i + 1} de ${studioShots.length}`}>
+            <figure>
+              <Visual file={s.file} alt={s.alt} variant="ambient" ratio="4 / 5" sizes="(min-width: 64rem) 24rem, 72vw" class="sc__ph" />
+              <figcaption>{s.caption}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .sc { background: var(--bg-dark); overflow-x: clip; }
+  .sc__head { display: flex; flex-direction: column; gap: 2rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .sc__head .lead { margin-top: 1.25rem; max-width: 34rem; }
+  .sc__ctrl { display: flex; gap: .75rem; }
+  .sc__btn { width: 3.4rem; height: 3.4rem; display: grid; place-items: center; border: 2px solid var(--color-ivory); background: transparent; color: var(--color-ivory); border-radius: 4px; cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease), opacity .2s; }
+  .sc__btn:hover:not(:disabled) { background: var(--color-ivory); color: var(--color-brand-black); }
+  .sc__btn:disabled { opacity: .35; cursor: default; }
+  .sc__track { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .sc__track::-webkit-scrollbar { display: none; }
+  .sc__list { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; width: max-content; }
+  .sc__item { flex: 0 0 clamp(15rem, 72vw, 24rem); scroll-snap-align: start; }
+  .sc__item figure { margin: 0; }
+  .sc__item :global(.sc__ph) { border-radius: 4px; overflow: hidden; background: var(--color-charcoal); }
+  .sc__item :global(.sc__ph img) { transition: transform .6s var(--ease); }
+  .sc__item:hover :global(.sc__ph img) { transform: scale(1.04); }
+  figcaption { margin-top: .9rem; font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; line-height: 1.1; color: var(--color-gold-soft); }
+  @media (min-width: 48rem) { .sc__head { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+  @media (prefers-reduced-motion: reduce) { .sc__item :global(.sc__ph img) { transition: none; } }
+</style>

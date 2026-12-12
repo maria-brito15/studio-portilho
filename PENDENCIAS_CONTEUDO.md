@@ -4,7 +4,7 @@ Tudo abaixo hoje aparece como composição gráfica da marca ou campo `[ADICIONA
 
 ## 1. Fotografias (`src/assets/images/`)
 
-> Já aplicadas (31 fotos enviadas): hero, ambiente, equipe, cosméticos (seção), cabelo, sobrancelhas, mãos e pés e 17 itens do portfólio em `gallery/`, organizados por `feminino-`, `masculino-`, `infantil-` e `coloracao-`. Reservas sem uso em `extras/`. Pendências: fotos de qualidade maior (as atuais têm ~500–900px), foto de cosméticos para o card de serviço e confirmação de autorização de uso das imagens de clientes, incluindo crianças.
+> Já aplicadas (31 fotos enviadas): hero, ambiente, equipe, cosméticos (seção), cabelo, sobrancelhas, mãos e pés e 17 itens do portfólio em `gallery/`, organizados por `feminino-`, `masculino-`, `infantil-` e `coloracao-`. As 7 restantes estão no carrossel "Por dentro do Studio" (`studio/`, lista em `src/data/studio.ts`). Pendências: fotos de qualidade maior (as atuais têm ~500–900px), foto de cosméticos para o card de serviço e confirmação de autorização de uso das imagens de clientes, incluindo crianças.
 | Item | Uso no site | Arquivo / onde atualizar | Formato recomendado |
 |---|---|---|---|
 | Foto principal do Studio | Hero (recortada em arco) | `hero.jpg` | Vertical 4:5, ≥ 1600×2000 |

@@ -4,7 +4,7 @@ import type { GalleryItem } from '../types/business';
  * PORTFÓLIO. Para publicar um trabalho real:
  *  1. Salve a foto em src/assets/images/gallery/ (ex.: feminino-01.jpg)
  *  2. Preencha `file` e ajuste `alt` (descrição da foto) e, se quiser, `caption`.
- * As fotos ficam em src/assets/images/gallery/ (nome por categoria: feminino-01.jpg, masculino-01.jpg, infantil-01.jpg, coloracao-01.jpg); reservas em extras/.
+ * As fotos ficam em src/assets/images/gallery/ (nome por categoria: feminino-01.jpg, masculino-01.jpg, infantil-01.jpg, coloracao-01.jpg); carrossel do espaço em studio/ (src/data/studio.ts).
  * Enquanto nenhum item tiver `file`, o site exibe composições tipográficas por categoria.
  * Assim que houver ao menos uma foto, só os itens com foto aparecem.
  * Tamanhos: feature (4:5 grande), tall (2:3), wide (4:3), square (1:1).
@@ -25,6 +25,7 @@ const items: GalleryItem[] = [
   { id: 'm3', category: 'masculino', size: 'tall', order: 12, file: 'equipe.jpg', alt: 'Cliente satisfeito ao lado do cabeleireiro após o corte, no Studio Portilho' },
   { id: 'i3', category: 'infantil', size: 'square', order: 13, file: 'infantil-03.jpg', alt: 'Corte infantil moderno, com topo texturizado e laterais curtas' },
   { id: 'c4', category: 'coloracao', size: 'tall', order: 14, file: 'coloracao-04.jpg', alt: 'Cabelo ruivo intenso, longo e ondulado' },
+  { id: 'c5', category: 'coloracao', size: 'feature', order: 14.5, file: 'coloracao-05.jpg', alt: 'Cabelo longo com ombré hair, da raiz castanha às pontas douradas' },
   { id: 'f5', category: 'feminino', size: 'feature', order: 15, file: 'feminino-04.jpg', alt: 'Corte feminino em camadas com mechas mel, visto de perfil' },
   { id: 'f6', category: 'feminino', size: 'square', order: 16, file: 'feminino-05.jpg', alt: 'Corte curto feminino com volume e mechas acobreadas' },
   { id: 'f7', category: 'feminino', size: 'feature', order: 17, file: 'feminino-06.jpg', alt: 'Corte chanel curto e liso em tom castanho escuro' },

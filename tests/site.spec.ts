@@ -94,3 +94,15 @@ test('seções sem dados exibem campos a preencher', async ({ page }) => {
   await expect(page.locator('#depoimentos')).toContainText('[ADICIONAR DEPOIMENTO REAL]');
   await expect(page.locator('#cosmeticos')).toBeVisible();
 });
+
+test('carrossel "Por dentro do Studio" rola com os botões e usa fotos reais', async ({ page }) => {
+  await page.goto('/');
+  const items = page.locator('#espaco .sc__item');
+  expect(await items.count()).toBeGreaterThanOrEqual(7);
+  expect(await page.locator('#espaco img').count()).toBeGreaterThanOrEqual(7);
+  const track = page.locator('[data-sc-track]');
+  await expect(page.locator('[data-sc-prev]')).toBeDisabled();
+  await page.locator('[data-sc-next]').click();
+  await expect.poll(() => track.evaluate((e) => e.scrollLeft)).toBeGreaterThan(100);
+  await expect(page.locator('[data-sc-prev]')).toBeEnabled();
+});
