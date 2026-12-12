@@ -13,11 +13,11 @@ const ext = linkAttrs(cta);
     <div class="cs__copy">
       <p class="kicker">Cosméticos</p>
       <h2 id="cos-title" class="h2" data-split>Cuide de você <em>também em casa.</em></h2>
-      <p class="lead">Conheça os cosméticos disponíveis no Studio Portilho e encontre produtos para complementar sua rotina de cuidados.</p>
+      <p class="lead">Shampoos, máscaras e finalizadores que a nossa equipe usa e indica. Pergunte pelo ideal para o seu tipo de cabelo.</p>
       {brands.length > 0
         ? <ul class="cs__brands" aria-label="Marcas">{brands.map((b) => <li>{b}</li>)}</ul>
         : <p class="ph-field">[ADICIONAR MARCAS DE COSMÉTICOS]</p>}
-      <a class="btn" href={cta.href} {...ext}>Consultar disponibilidade</a>
+      <a class="btn" href={cta.href} {...ext}>Perguntar sobre produtos</a>
     </div>
   </div>
 </section>

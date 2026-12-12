@@ -22,7 +22,6 @@ const items: GalleryItem[] = [
   { id: 'i2', category: 'infantil', size: 'feature', order: 9, file: 'infantil-02.jpg', alt: 'Criança com corte de cabelo curto e franja' },
   { id: 'c3', category: 'coloracao', size: 'tall', order: 10, file: 'coloracao-03.jpg', alt: 'Cabelo loiro platinado longo e ondulado' },
   { id: 'f4', category: 'feminino', size: 'tall', order: 11, file: 'feminino-03.jpg', alt: 'Cabelo castanho longo com mechas douradas e ondas soltas' },
-  { id: 'm3', category: 'masculino', size: 'tall', order: 12, file: 'equipe.jpg', alt: 'Cliente satisfeito ao lado do cabeleireiro após o corte, no Studio Portilho' },
   { id: 'i3', category: 'infantil', size: 'square', order: 13, file: 'infantil-03.jpg', alt: 'Corte infantil moderno, com topo texturizado e laterais curtas' },
   { id: 'c4', category: 'coloracao', size: 'tall', order: 14, file: 'coloracao-04.jpg', alt: 'Cabelo ruivo intenso, longo e ondulado' },
   { id: 'c5', category: 'coloracao', size: 'feature', order: 14.5, file: 'coloracao-05.jpg', alt: 'Cabelo longo com ombré hair, da raiz castanha às pontas douradas' },

@@ -10,8 +10,8 @@ const link = (s: (typeof services)[number]) => { const l = contactLink(s.waMessa
   <div class="wrap">
     <header class="sv-head">
       <p class="kicker">Serviços</p>
-      <h2 id="servicos-title" class="h2" data-split>Um endereço, <em>quatro</em> cuidados.</h2>
-      <p class="lead">Encontre os cuidados que combinam com você.</p>
+      <h2 id="servicos-title" class="h2" data-split>Do cabelo às unhas, <em>tudo num só lugar.</em></h2>
+      <p class="lead">Escolha o cuidado de hoje e fale com a gente pelo WhatsApp.</p>
     </header>
 
     <div class="sv">
@@ -34,7 +34,7 @@ const link = (s: (typeof services)[number]) => { const l = contactLink(s.waMessa
             <p>{s.text}</p>
             <a class="arrow-link" href={link(s).href} {...link(s).ext}>{link(s).label} <ArrowUpRight size={18} stroke-width={2.2} aria-hidden="true" /></a>
           </div>
-          <Visual {...s.image} variant={s.variant} sizes="(min-width: 64rem) 16vw, 50vw" class="sv-media sv-media--arch arch" />
+          <Visual {...s.image} variant={s.variant} sizes="(min-width: 64rem) 16vw, 50vw" class="sv-media" />
         </article>
       ))}
 
@@ -73,16 +73,16 @@ const link = (s: (typeof services)[number]) => { const l = contactLink(s.waMessa
   .sv-mini { display: flex; flex-direction: column-reverse; justify-content: space-between; }
   .sv-brows { background: var(--color-gold); color: var(--color-brand-black); }
   .sv-nails { background: var(--color-gold-soft); color: var(--color-brand-black); }
-  .sv-mini :global(.sv-media) { width: 62%; aspect-ratio: 1 / 1.1; margin: 1.5rem 1.5rem 0 auto; }
+  .sv-mini :global(.sv-media) { width: 100%; aspect-ratio: 5 / 4; }
   .sv-mini .arrow-link { color: var(--color-brand-black); }
   .sv-cosm { display: flex; flex-direction: column-reverse; }
   .sv-cosm .sv-num { color: var(--color-gold-soft); }
   .sv-cosm .arrow-link { color: var(--color-ivory); }
-  .sv-cosm :global(.sv-media) { aspect-ratio: 16 / 10; }
+  .sv-cosm :global(.sv-media) { aspect-ratio: 5 / 4; }
 
   @media (min-width: 48rem) {
     .sv-mini { flex-direction: row-reverse; align-items: stretch; }
-    .sv-mini :global(.sv-media) { width: 40%; aspect-ratio: auto; min-height: 16rem; margin: 2rem 1.5rem 0 0; flex-shrink: 0; align-self: flex-end; }
+    .sv-mini :global(.sv-media) { width: 42%; aspect-ratio: auto; min-height: 16rem; flex-shrink: 0; align-self: stretch; }
     .sv-mini .sv-body { flex: 1; justify-content: flex-end; }
     .sv-cosm { flex-direction: row; }
     .sv-cosm .sv-body { flex: 1; justify-content: center; padding: 2.5rem; }
@@ -98,7 +98,7 @@ const link = (s: (typeof services)[number]) => { const l = contactLink(s.waMessa
     .sv-nails { grid-column: 7 / 13; grid-row: 2; }
     .sv-cosm { grid-column: 1 / 13; grid-row: 3; }
     .sv-body { padding: 2.25rem; }
-    .sv-mini .sv-body { padding: 2rem 0 2rem 2rem; }
-    .sv-mini :global(.sv-media) { width: 36%; margin: 2rem 2rem 0 0; }
+    .sv-mini .sv-body { padding: 2rem; }
+    .sv-mini :global(.sv-media) { width: 40%; }
   }
 </style>

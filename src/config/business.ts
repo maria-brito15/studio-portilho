@@ -41,20 +41,20 @@ export const mapsEmbed = `https://www.google.com/maps?q=${query}&output=embed`;
  * Ajuste o texto aqui; nenhum componente precisa ser editado.
  */
 export const messages = {
-  general: 'Olá! Conheci o Studio Portilho pelo site e gostaria de mais informações.',
-  booking: 'Olá! Conheci o Studio Portilho pelo site e gostaria de agendar um horário.',
-  hair: 'Olá! Gostaria de agendar um horário para cabelo no Studio Portilho. Poderiam me ajudar?',
-  brows: 'Olá! Gostaria de consultar um horário para atendimento de sobrancelhas.',
-  nails: 'Olá! Gostaria de agendar um atendimento para mãos e pés.',
-  cosmetics: 'Olá! Gostaria de saber quais cosméticos estão disponíveis no Studio Portilho.',
-  about: 'Olá! Gostaria de conhecer o Studio Portilho e conversar com a equipe.',
-  contact: 'Olá! Gostaria de agendar o meu horário no Studio Portilho.',
+  general: 'Olá, tudo bem? Conheci o Studio Portilho pelo site e adoraria saber mais sobre os atendimentos. Obrigada!',
+  booking: 'Olá, tudo bem? Conheci o Studio Portilho pelo site e gostaria de agendar um horário. Quais dias e horários vocês têm disponíveis? Obrigada!',
+  hair: 'Olá, tudo bem? Gostaria de agendar um horário de cabelo no Studio Portilho. Podem me ajudar com os horários disponíveis? Obrigada!',
+  brows: 'Olá, tudo bem? Gostaria de agendar um horário para cuidar das minhas sobrancelhas. Quando vocês têm disponibilidade? Obrigada!',
+  nails: 'Olá, tudo bem? Gostaria de agendar um horário de mãos e pés. Podem me informar a disponibilidade? Obrigada!',
+  cosmetics: 'Olá, tudo bem? Fiquei curiosa com os cosméticos do Studio Portilho. Podem me contar quais produtos vocês têm disponíveis? Obrigada!',
+  about: 'Olá, tudo bem? Gostaria de conhecer melhor o Studio Portilho e bater um papo com a equipe. Obrigada!',
+  contact: 'Olá, tudo bem? Gostaria de agendar o meu horário no Studio Portilho. Qual a melhor forma de combinarmos? Obrigada!',
   /** Portfólio: a mensagem acompanha a categoria selecionada no filtro. */
   portfolio: {
-    todos: 'Olá! Vi os trabalhos do Studio Portilho no site e gostaria de conversar sobre o meu visual.',
-    feminino: 'Olá! Vi os trabalhos femininos do Studio Portilho no site e gostaria de conversar sobre um visual para mim.',
-    masculino: 'Olá! Vi os trabalhos masculinos do Studio Portilho no site e gostaria de conversar sobre um visual para mim.',
-    infantil: 'Olá! Vi os trabalhos infantis do Studio Portilho no site e gostaria de conversar sobre um visual para o meu filho(a).',
-    coloracao: 'Olá! Vi os trabalhos de coloração e transformação do Studio Portilho no site e gostaria de conversar sobre um visual para mim.',
+    todos: 'Olá, tudo bem? Vi os trabalhos do Studio Portilho no site e me encantei! Gostaria de conversar sobre o meu visual. Obrigada!',
+    feminino: 'Olá, tudo bem? Vi os trabalhos femininos do Studio Portilho no site e adorei! Gostaria de conversar sobre um visual para mim. Obrigada!',
+    masculino: 'Olá, tudo bem? Vi os trabalhos masculinos do Studio Portilho no site e gostei muito! Gostaria de conversar sobre um visual para mim. Obrigado!',
+    infantil: 'Olá, tudo bem? Vi os cortes infantis do Studio Portilho no site e gostaria de agendar um horário para o meu filho(a). Obrigado(a)!',
+    coloracao: 'Olá, tudo bem? Vi as colorações e transformações do Studio Portilho no site e fiquei apaixonada! Gostaria de conversar sobre um visual assim para mim. Obrigada!',
   },
 };

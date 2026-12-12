@@ -6,9 +6,9 @@ import { team } from '../../data/team';
 import Visual from '../graphics/Visual.astro';
 const cta = contactLink(messages.about);
 const pillars = [
-  { n: '01', t: 'Seu estilo', d: 'Valorizar a individualidade e respeitar o estilo de cada pessoa.' },
-  { n: '02', t: 'Seu cuidado', d: 'Oferecer um espaço dedicado à beleza e ao bem-estar.' },
-  { n: '03', t: 'Sua experiência', d: 'Criar um atendimento acolhedor e profissional.' },
+  { n: '01', t: 'Seu estilo', d: 'Ouvimos o que você quer e adaptamos cada técnica ao seu rosto e à sua rotina.' },
+  { n: '02', t: 'Seu cuidado', d: 'Um ambiente confortável, para você relaxar enquanto a equipe trabalha.' },
+  { n: '03', t: 'Sua experiência', d: 'Profissionais experientes e um atendimento que faz você voltar.' },
 ];
 ---
 <section id="sobre" class="block" aria-labelledby="sobre-title">
@@ -16,7 +16,7 @@ const pillars = [
     <div class="ab__copy">
       <p class="kicker">O Studio</p>
       <h2 id="sobre-title" class="h2" data-split>Cada pessoa tem o seu jeito. A gente <em>ressalta.</em></h2>
-      <p class="lead">O Studio Portilho fica em {business.neighborhood}, em {business.city}, e atende mulheres, homens e crianças. Nosso propósito é oferecer um espaço dedicado à beleza e ao cuidado, valorizando a individualidade de cada cliente.</p>
+      <p class="lead">Em {business.neighborhood}, {business.city}, recebemos mulheres, homens e crianças que valorizam um atendimento atencioso. Aqui você é ouvido antes de qualquer tesoura ou tintura sair do lugar.</p>
       <a class="btn btn-line" href={cta.href} {...linkAttrs(cta)}>Fale com nossa equipe</a>
       {team.length > 0 && (
         <ul class="ab__team" aria-label="Equipe">{team.map((m) => <li><strong>{m.name}</strong><span>{m.role}</span></li>)}</ul>

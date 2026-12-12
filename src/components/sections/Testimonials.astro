@@ -11,7 +11,7 @@ const real = testimonials.length > 0;
       {real
         ? testimonials.map((t, i) => (
             <li class="dp-item" style={`--o:${i % 3}`}>
-              <blockquote><p>{t.quote}</p></blockquote>
+              <blockquote><p>“{t.quote}”</p></blockquote>
               <p class="dp-by"><strong>{t.author}</strong>{t.source && <span> · {t.source}</span>}</p>
             </li>
           ))
