@@ -22,8 +22,8 @@ Tudo abaixo hoje aparece como composição gráfica da marca ou campo `[ADICIONA
 - Confirmar se **coloração e transformações** são oferecidas e ter fotos adequadas → itens `coloracao` em `gallery.ts`.
 
 ## 3. Contatos e redes sociais (`src/config/business.ts`)
-- `[PREENCHER NÚMERO DO WHATSAPP]` → `whatsappNumber` (ativa todos os botões e o JSON-LD `telephone`).
-- Instagram: configurado (`https://www.instagram.com/studioportilho/`). Hoje é o destino dos CTAs enquanto não houver WhatsApp.
+- WhatsApp: configurado (+55 31 7117-3280) em `whatsappNumber`; ativa todos os CTAs e o JSON-LD `telephone`.
+- Instagram: configurado (`https://www.instagram.com/studioportilho/`).
 
 ## 4. Serviços e preços (`src/data/services.ts`)
 - `[ADICIONAR DESCRIÇÃO DO SERVIÇO]` detalhada, se desejado, e procedimentos específicos confirmados.
