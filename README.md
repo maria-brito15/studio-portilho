@@ -22,6 +22,7 @@ npm run test:e2e  # Playwright + acessibilidade
 | O quê | Onde |
 |---|---|
 | WhatsApp, Instagram, horários, endereço | `src/config/business.ts` |
+| Fotos (originais → tratadas) | coloque o arquivo em `originals/` e rode `node tools/enhance-photos.mjs`; o site usa `src/assets/images/` |
 | Mensagens de cada CTA do WhatsApp | `messages` em `src/config/business.ts` (e `src/data/services.ts`) |
 | Serviços e mensagens de WhatsApp | `src/data/services.ts` |
 | Portfólio | `src/data/gallery.ts` |

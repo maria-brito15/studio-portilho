@@ -66,6 +66,8 @@ test('JSON-LD válido e coerente com o conteúdo', async ({ page }) => {
   expect(salon.address.addressLocality).toBe('Belo Horizonte');
   expect(salon.address.postalCode).toBe('30180-120');
   expect(salon.image).toBe(`${SITE}/og-image.png`);
+  expect(salon.openingHoursSpecification[0]).toMatchObject({ opens: '09:00', closes: '18:00' });
+  expect(salon.openingHoursSpecification[0].dayOfWeek).toEqual(['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']);
   expect(salon).not.toHaveProperty('aggregateRating');
   expect(salon).not.toHaveProperty('priceRange');
   // @id referenciados existem

@@ -21,8 +21,10 @@ export const business: Business = {
   // Perfil oficial do Studio no Instagram
   instagramUrl: 'https://www.instagram.com/studioportilho/',
 
-  // [CONFIRMAR HORÁRIOS DE FUNCIONAMENTO] — ex.: [{ days: 'Terça a sexta', hours: '09h às 19h' }]
-  openingHours: null,
+  // Horário informado pelo Studio: terça a sábado, das 9h às 18h
+  openingHours: [
+    { days: 'Terça a sábado', hours: '9h às 18h', dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
+  ],
 
   // Marcas de cosméticos confirmadas, ex.: ['Marca A', 'Marca B']. Vazio = seção dedicada oculta (a menos que haja foto).
   cosmeticsBrands: [],

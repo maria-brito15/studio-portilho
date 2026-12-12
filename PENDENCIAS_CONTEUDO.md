@@ -41,5 +41,5 @@ Tudo abaixo hoje aparece como composição gráfica da marca ou campo `[ADICIONA
 - `[ADICIONAR MARCAS DE COSMÉTICOS]` — linha pendente na seção Cosméticos (`Cosmetics.astro`) e fotos reais dos produtos.
 
 ## 8. Horários e localização
-- `[CONFIRMAR HORÁRIOS DE FUNCIONAMENTO]` → `openingHours` (também alimenta JSON-LD).
+- Horário configurado: terça a sábado, 9h às 18h (`openingHours`, alimenta a seção de contato e o JSON-LD). Confirmar se há pausa de almoço ou horário diferente em feriados.
 - Endereço e mapa já configurados (mapa incorporado sem API; link do Google Maps gerado do endereço). Coordenadas não informadas.

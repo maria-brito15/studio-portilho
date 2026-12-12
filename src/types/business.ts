@@ -6,6 +6,10 @@ export interface OpeningHoursEntry {
   days: string;
   /** Ex.: "09h às 19h" */
   hours: string;
+  /** Para o Google (JSON-LD): dias em inglês (schema.org) e horários HH:MM. */
+  dayOfWeek: string[];
+  opens: string;
+  closes: string;
 }
 
 export interface Business {

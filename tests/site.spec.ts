@@ -92,6 +92,8 @@ test('CTAs: rótulos contextuais e destinos válidos (sem "Como chegar")', async
 test('depoimentos reais e seção de cosméticos visível', async ({ page }) => {
   await page.goto('/');
   // depoimentos reais (avaliações do Google) no lugar dos campos a preencher
+  await expect(page.locator('#contato')).toContainText('Terça a sábado');
+  await expect(page.locator('#contato')).toContainText('9h às 18h');
   await expect(page.locator('#depoimentos blockquote')).toHaveCount(4);
   await expect(page.locator('#depoimentos')).not.toContainText('[ADICIONAR');
   await expect(page.locator('#cosmeticos')).toBeVisible();
