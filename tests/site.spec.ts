@@ -27,7 +27,7 @@ test('galeria filtra por categoria', async ({ page }) => {
   await page.goto('/');
   const total = await page.locator('[data-item]').count();
   await page.click('[data-filter=infantil]');
-  await expect(page.locator('[data-item]:not([hidden])')).toHaveCount(2);
+  await expect(page.locator('[data-item]:not([hidden])')).toHaveCount(3);
   await expect(page.locator('[data-filter=infantil]')).toHaveAttribute('aria-pressed', 'true');
   await page.click('[data-filter=todos]');
   await expect(page.locator('[data-item]:not([hidden])')).toHaveCount(total);

@@ -1,20 +1,36 @@
 ---
 import '../styles/global.css';
-import { business } from '../config/business';
+import { business, mapsLink } from '../config/business';
+import { services } from '../data/services';
 import cormorant from '../assets/fonts/cormorant-garamond-latin-wght-normal.woff2?url';
 import cormorantItalic from '../assets/fonts/cormorant-garamond-latin-wght-italic.woff2?url';
 import dmsans from '../assets/fonts/dm-sans-latin-wght-normal.woff2?url';
 
-const title = 'Studio Portilho Hair Beauty | Salão de Beleza em Lourdes, BH';
-const description = 'Conheça o Studio Portilho Hair Beauty, em Lourdes, Belo Horizonte. Serviços de cabelo, sobrancelhas, mãos e pés e cosméticos. Entre em contato para agendar.';
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+interface Props { title?: string; description?: string; path?: string; noindex?: boolean }
+const {
+  title = 'Studio Portilho Hair Beauty | Salão em Lourdes, BH',
+  description = 'Salão de beleza em Lourdes, Belo Horizonte: cabelo feminino, masculino e infantil, sobrancelhas, mãos e pés e cosméticos. Agende seu horário pelo WhatsApp.',
+  path = Astro.url.pathname,
+  noindex = false,
+} = Astro.props;
 
-// JSON-LD: apenas dados confirmados
-const ld: Record<string, unknown> = {
-  '@context': 'https://schema.org',
-  '@type': 'BeautySalon',
+// URLs absolutas só existem com domínio (Netlify `URL` ou SITE_URL); sem ele, omitimos em vez de inventar um endereço.
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : undefined);
+const canonical = abs(path);
+const ogImage = abs('/og-image.png');
+const ogAlt = 'Studio Portilho Hair Beauty — salão de beleza em Lourdes, Belo Horizonte. Ressalte a sua beleza.';
+const sameAs = business.instagramUrl ? [business.instagramUrl] : undefined;
+const catalog = services.filter((s) => s.id !== 'cosmeticos');
+
+// JSON-LD: apenas dados confirmados (sem avaliações, preços, horários ou coordenadas inventados)
+const salonId = canonical ? `${canonical}#salon` : undefined;
+const salon: Record<string, unknown> = {
+  '@type': ['BeautySalon', 'LocalBusiness'],
+  ...(salonId && { '@id': salonId }),
   name: business.name,
   description,
+  slogan: business.tagline,
+  inLanguage: 'pt-BR',
   address: {
     '@type': 'PostalAddress',
     streetAddress: business.address,
@@ -23,11 +39,27 @@ const ld: Record<string, unknown> = {
     postalCode: business.postalCode,
     addressCountry: 'BR',
   },
+  areaServed: [{ '@type': 'City', name: business.city }, { '@type': 'Place', name: business.neighborhood + ', ' + business.city }],
+  hasMap: mapsLink,
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Serviços',
+    itemListElement: catalog.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text, provider: salonId ? { '@id': salonId } : undefined } })),
+  },
 };
-if (canonical) ld.url = canonical;
-if (business.whatsappNumber) ld.telephone = `+${business.whatsappNumber}`;
-if (business.instagramUrl) ld.sameAs = [business.instagramUrl];
-if (business.openingHours) ld.openingHours = business.openingHours.map((h) => `${h.days} ${h.hours}`);
+if (canonical) salon.url = canonical;
+if (ogImage) salon.image = ogImage;
+if (business.whatsappNumber) salon.telephone = `+${business.whatsappNumber}`;
+if (sameAs) salon.sameAs = sameAs;
+if (business.openingHours) salon.openingHours = business.openingHours.map((h) => `${h.days} ${h.hours}`);
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...(canonical ? [{ '@type': 'WebSite', '@id': `${abs('/')}#website`, url: abs('/'), name: business.name, inLanguage: 'pt-BR', publisher: { '@id': salonId } }] : []),
+    ...(canonical ? [{ '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, inLanguage: 'pt-BR', isPartOf: { '@id': `${abs('/')}#website` }, about: { '@id': salonId }, ...(ogImage && { primaryImageOfPage: { '@type': 'ImageObject', url: ogImage, width: 1200, height: 630 } }) }] : []),
+    salon,
+  ],
+};
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -36,9 +68,15 @@ if (business.openingHours) ld.openingHours = business.openingHours.map((h) => `$
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
     <meta name="theme-color" content="#F7F3ED" />
     {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="preload" as="font" type="font/woff2" href={cormorant} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={cormorantItalic} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={dmsans} crossorigin />
@@ -48,9 +86,21 @@ if (business.openingHours) ld.openingHours = business.openingHours.map((h) => `$
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
-    <meta name="twitter:card" content="summary" />
+    {ogImage && (<>
+      <meta property="og:image" content={ogImage} />
+      <meta property="og:image:secure_url" content={ogImage} />
+      <meta property="og:image:type" content="image/png" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={ogAlt} />
+    </>)}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    {ogImage && (<>
+      <meta name="twitter:image" content={ogImage} />
+      <meta name="twitter:image:alt" content={ogAlt} />
+    </>)}
     <script is:inline>
       document.documentElement.classList.add('js');
       // Se o script de animações não carregar, revela o conteúdo.
