@@ -1,4 +1,5 @@
 ---
+import { MessageCircle, Camera } from '@lucide/astro';
 import { business, fullAddress, mapsLink, mapsEmbed, messages } from '../../config/business';
 import { buildWhatsAppUrl, hasWhatsApp, hasContact, contactLink, linkAttrs } from '../../utils/whatsapp';
 const cta = contactLink(messages.contact);
@@ -26,13 +27,13 @@ const ext = linkAttrs(cta);
         <div>
           <dt>WhatsApp</dt>
           <dd>{hasWhatsApp
-            ? <a class="arrow-link" href={buildWhatsAppUrl(messages.general) ?? '#contato'} target="_blank" rel="noopener noreferrer">Enviar mensagem</a>
+            ? <a class="btn ct__btn" href={buildWhatsAppUrl(messages.general) ?? '#contato'} target="_blank" rel="noopener noreferrer"><MessageCircle size={20} stroke-width={2.2} aria-hidden="true" /> Conversar no WhatsApp</a>
             : <span class="ph-field">[PREENCHER NÚMERO DO WHATSAPP]</span>}</dd>
         </div>
         <div>
           <dt>Instagram</dt>
           <dd>{business.instagramUrl
-            ? <a class="arrow-link" href={business.instagramUrl} target="_blank" rel="noopener noreferrer">Ver perfil</a>
+            ? <a class="btn btn-line ct__btn" href={business.instagramUrl} target="_blank" rel="noopener noreferrer"><Camera size={20} stroke-width={2.2} aria-hidden="true" /> Abrir o Instagram</a>
             : <span class="ph-field">[PREENCHER LINK DO INSTAGRAM]</span>}</dd>
         </div>
         <div>
@@ -53,6 +54,8 @@ const ext = linkAttrs(cta);
   .ct__title { font-size: clamp(3rem, 14vw, 4.8rem); font-weight: 600; letter-spacing: -.02em; line-height: .92; text-wrap: balance; }
   .ct__lead { display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
   @media (min-width: 64rem) { .ct__lead { flex-direction: row; align-items: center; justify-content: space-between; gap: 3rem; } }
+  .ct__btn { width: 100%; }
+  @media (min-width: 48rem) { .ct__btn { width: auto; } }
   .ct__ctas { display: flex; flex-wrap: wrap; gap: 1rem; }
   .ct__grid { display: grid; grid-template-columns: minmax(0, 1fr);  gap: 2.5rem; }
   dl { margin: 0; border-top: 2px solid var(--color-brand-black); }

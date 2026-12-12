@@ -21,6 +21,7 @@ const nav = [['Serviços', '#servicos'], ['Portfólio', '#portfolio'], ['Sobre',
     <p class="ft__mark" aria-hidden="true">Portilho</p>
     <div class="ft__bottom">
       <p>© {year} {business.name}</p>
+      <p>Desenvolvido por <a class="ft__dev" href="https://mariabdev.netlify.app/" target="_blank" rel="noopener noreferrer">Maria Brito</a></p>
       <a href="#inicio">Voltar ao topo ↑</a>
     </div>
   </div>
@@ -36,5 +37,6 @@ const nav = [['Serviços', '#servicos'], ['Portfólio', '#portfolio'], ['Sobre',
   .ft__mark { font-family: var(--font-display); font-weight: 600; letter-spacing: -.02em; font-size: 15.5vw; line-height: .8; margin: 3rem 0 2rem -.02em; color: color-mix(in srgb, var(--color-gold) 62%, var(--color-brand-black)); user-select: none; white-space: nowrap; }
   .ft__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: .9rem; color: color-mix(in srgb, var(--color-ivory) 75%, transparent); }
   .ft__bottom p { margin: 0; }
+  .ft__dev { text-decoration: underline !important; text-underline-offset: 3px; color: var(--color-gold-soft); }
   @media (min-width: 56rem) { .ft__row { grid-template-columns: 1.4fr 1fr 1.2fr; } .ft { padding-bottom: 3rem; } .ft__mark { } }
 </style>

@@ -1,4 +1,5 @@
 ---
+import { Star } from '@lucide/astro';
 import { testimonials } from '../../data/testimonials';
 import { business } from '../../config/business';
 import { hasInstagram } from '../../utils/whatsapp';
@@ -11,6 +12,7 @@ const real = testimonials.length > 0;
       {real
         ? testimonials.map((t, i) => (
             <li class="dp-item" style={`--o:${i % 3}`}>
+              <p class="dp-stars" role="img" aria-label="Avaliação: 5 de 5 estrelas">{[0, 1, 2, 3, 4].map(() => <Star size={20} fill="currentColor" stroke-width={1.5} aria-hidden="true" />)}</p>
               <blockquote><p>“{t.quote}”</p></blockquote>
               <p class="dp-by"><strong>{t.author}</strong>{t.source && <span> · {t.source}</span>}</p>
             </li>
@@ -30,11 +32,12 @@ const real = testimonials.length > 0;
   .dp-title :global(em) { color: var(--color-gold-soft); }
   .dp { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr);  gap: 2rem; }
   .dp-item { border-top: 4px solid var(--color-gold); padding-top: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; justify-content: space-between; }
-  blockquote { margin: 0; } blockquote p { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1.1; letter-spacing: 0; margin: 0; }
+  blockquote { margin: 0; } blockquote p { font-family: var(--font-sans); font-weight: 400; font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.55; letter-spacing: 0; margin: 0; }
+  .dp-stars { display: flex; gap: .2rem; margin: 0; color: var(--color-gold-soft); }
   .dp-more { margin: clamp(2rem, 4vw, 3.5rem) 0 0; }
   .dp-by { margin: 0; font-size: .95rem; }
   .dp-empty .ph-field { align-self: flex-start; color: var(--color-gold-soft); }
-  .dp[data-real] blockquote p { font-size: clamp(1.45rem, 2vw, 1.95rem); line-height: 1.18; }
+  .dp[data-real] blockquote p { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.55; }
   .dp[data-real] .dp-by { font-size: 1rem; color: var(--text-secondary-on-dark); }
   .dp[data-real] .dp-by strong { color: var(--color-gold-soft); }
   @media (min-width: 56rem) { .dp[data-real] { grid-template-columns: repeat(2, 1fr); column-gap: clamp(2.5rem, 6vw, 6rem); row-gap: 3rem; } .dp[data-real] .dp-item { margin-top: 0; min-height: 0; } }
