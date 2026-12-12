@@ -1,0 +1,66 @@
+---
+import { MapPin } from '@lucide/astro';
+import { business, messages } from '../../config/business';
+import { slots } from '../../data/images';
+import { whatsappHref } from '../../utils/whatsapp';
+import Button from '../ui/Button.astro';
+import Photo from '../ui/Photo.astro';
+---
+<section id="inicio" class="hero" aria-labelledby="hero-title">
+  <div class="container-x hero-grid">
+    <div class="hero-copy">
+      <p class="label" data-hero-in>Studio Portilho Hair Beauty · Belo Horizonte</p>
+      <h1 id="hero-title" class="display-xl" data-split data-hero>Ressalte<br />a sua <em>beleza.</em></h1>
+      <span class="spark" data-hero-in></span>
+      <p class="lead" data-hero-in>Mais do que cuidar da aparência, acreditamos na beleza de se sentir bem consigo mesmo. Encontre no Studio Portilho cuidado, atenção e um espaço para valorizar o seu estilo.</p>
+      <div class="ctas" data-hero-in>
+        <Button href={whatsappHref(messages.booking)}>Agendar atendimento</Button>
+        <Button href="#sobre" variant="ghost" arrow={false}>Conhecer o Studio</Button>
+      </div>
+    </div>
+    <div class="hero-visual" data-hero-in>
+      <div class="frame" aria-hidden="true"></div>
+      <div class="img-wrap" data-image-reveal data-hero-img>
+        <Photo {...slots.hero} ratio="4 / 5" eager sizes="(min-width: 64rem) 40vw, 90vw" tone="2" />
+      </div>
+      <svg class="badge spin-slow" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
+        <text><textPath href="#circ" textLength="272" lengthAdjust="spacing">LOURDES · BELO HORIZONTE ·</textPath></text>
+      </svg>
+      <span class="vertical" aria-hidden="true">Beauty editorial — Studio Portilho</span>
+    </div>
+  </div>
+  <div class="container-x">
+    <div class="strip" data-hero-in>
+      <p><MapPin size={16} stroke-width={1.5} aria-hidden="true" /> {business.address} · {business.neighborhood}, {business.city}</p>
+      <p class="aud">Feminino <i></i> Masculino <i></i> Infantil</p>
+    </div>
+  </div>
+</section>
+<style>
+  .hero { padding-top: calc(var(--header-h) + 2.5rem); padding-bottom: 2.5rem; position: relative; }
+  .hero-grid { display: grid; gap: 3.25rem; align-items: center; }
+  .hero-copy { display: flex; flex-direction: column; gap: 1.75rem; align-items: flex-start; }
+  .hero-copy h1 { margin-block: .25rem; }
+  .hero-copy h1 em { display: inline-block; padding-right: .08em; }
+  .ctas { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: .5rem; }
+  .hero-visual { position: relative; margin-inline: .75rem 0; }
+  .img-wrap { position: relative; z-index: 1; }
+  .frame { position: absolute; z-index: 0; inset: -.9rem .9rem .9rem -.9rem; border: 1px solid var(--color-gold); }
+  .badge { position: absolute; z-index: 2; width: 7.5rem; height: 7.5rem; left: -2.2rem; bottom: 2.5rem; background: var(--color-ivory); border-radius: 50%; padding: .35rem; box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-gold) 60%, transparent); }
+  .badge text { font-size: 9.6px; letter-spacing: .22em; fill: var(--color-ink); font-family: var(--font-sans); }
+  .vertical { display: none; }
+  .strip { margin-top: 4rem; padding-top: 1.4rem; border-top: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; font-size: .86rem; color: var(--color-ink-soft); }
+  .strip p { display: inline-flex; align-items: center; gap: .6rem; margin: 0; }
+  .aud { letter-spacing: .16em; text-transform: uppercase; font-size: .72rem; }
+  .aud i { width: 4px; height: 4px; border-radius: 50%; background: var(--color-terracotta); display: inline-block; }
+  @media (min-width: 64rem) {
+    .hero { padding-top: calc(var(--header-h) + 3rem); min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+    .hero-grid { grid-template-columns: repeat(12, 1fr); gap: 0 2rem; }
+    .hero-copy { grid-column: 1 / 8; }
+    .hero-visual { grid-column: 8 / 13; margin: 0 0 0 1.5rem; }
+    .vertical { display: block; position: absolute; right: -2.4rem; top: 50%; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: var(--color-ink-soft); }
+    .strip { margin-top: 3rem; }
+  }
+  @media (max-width: 30rem) { .badge { width: 6rem; height: 6rem; left: -1rem; } }
+</style>

@@ -1,0 +1,77 @@
+---
+import { Menu, X } from '@lucide/astro';
+import { messages } from '../../config/business';
+import { whatsappHref } from '../../utils/whatsapp';
+import Button from '../ui/Button.astro';
+const links = [
+  { href: '#inicio', label: 'Início' },
+  { href: '#servicos', label: 'Serviços' },
+  { href: '#portfolio', label: 'Portfólio' },
+  { href: '#sobre', label: 'Sobre' },
+  { href: '#contato', label: 'Contato' },
+];
+const book = whatsappHref(messages.booking);
+---
+<header id="site-header" class="header" data-state="top">
+  <div class="header-inner container-x">
+    <a href="#inicio" class="brand" aria-label="Studio Portilho Hair Beauty — início">
+      <span class="brand-name">Studio Portilho</span>
+      <span class="brand-sub">Hair Beauty</span>
+    </a>
+    <nav aria-label="Principal" class="nav-desktop">
+      <ul>
+        {links.map((l) => <li><a href={l.href} class="nav-link" data-nav={l.href.slice(1)}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="header-cta">
+      <Button href={book} size="sm" arrow={false}>Agendar atendimento</Button>
+    </div>
+    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+      <Menu class="i-open" size={22} stroke-width={1.5} aria-hidden="true" />
+      <X class="i-close" size={22} stroke-width={1.5} aria-hidden="true" />
+    </button>
+  </div>
+  <div id="mobile-menu" class="mobile-menu dark-surface" hidden>
+    <nav aria-label="Principal (mobile)">
+      <ul>
+        {links.map((l, i) => (
+          <li style={`--i:${i}`}><a href={l.href} data-nav={l.href.slice(1)}><span class="n">0{i + 1}</span>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <Button href={book} variant="light" class="w-full">Agendar atendimento</Button>
+  </div>
+</header>
+
+<style>
+  .header { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .5s var(--ease), box-shadow .5s var(--ease), padding .5s var(--ease); padding-block: 1.1rem; }
+  .header[data-state='scrolled'], .header[data-menu='open'] { background: color-mix(in srgb, var(--color-ivory) 88%, transparent); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 color-mix(in srgb, var(--color-ink) 9%, transparent); padding-block: .55rem; }
+  .header[data-menu='open'] { background: var(--color-ivory); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .brand { display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
+  .brand-name { font-family: var(--font-display); font-size: 1.7rem; font-weight: 500; letter-spacing: -.01em; }
+  .brand-sub { font-size: .58rem; letter-spacing: .38em; text-transform: uppercase; color: var(--color-gold-deep); margin-top: .3rem; }
+  .nav-desktop { display: none; }
+  .nav-desktop ul { display: flex; gap: 2.4rem; list-style: none; padding: 0; margin: 0; }
+  .nav-link { position: relative; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding-block: .5rem; }
+  .nav-link::after { content: ''; position: absolute; left: 0; bottom: .1rem; height: 1px; width: 100%; background: var(--color-terracotta); transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
+  .nav-link:hover::after, .nav-link[aria-current='true']::after { transform: scaleX(1); transform-origin: left; }
+  .header-cta { display: none; }
+  .menu-toggle { width: 3rem; height: 3rem; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--color-ink) 25%, transparent); border-radius: 999px; background: transparent; cursor: pointer; }
+  .menu-toggle .i-close, .menu-toggle[aria-expanded='true'] .i-open { display: none; }
+  .menu-toggle[aria-expanded='true'] .i-close { display: block; }
+  .mobile-menu { background: var(--color-ink); color: var(--color-ivory); padding: 2rem var(--gutter) 2.5rem; display: flex; flex-direction: column; gap: 2rem; max-height: calc(100dvh - 4.5rem); overflow: auto; }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu ul { list-style: none; margin: 0; padding: 0; }
+  .mobile-menu li { border-bottom: 1px solid rgba(245, 241, 234, .12); opacity: 0; transform: translateY(14px); animation: in .6s var(--ease) forwards; animation-delay: calc(var(--i) * 70ms + 80ms); }
+  .mobile-menu a { display: flex; align-items: baseline; gap: 1.2rem; font-family: var(--font-display); font-size: 2.3rem; padding-block: .9rem; text-decoration: none; }
+  .mobile-menu .n { font-family: var(--font-sans); font-size: .68rem; letter-spacing: .2em; color: var(--color-gold); }
+  .mobile-menu a[aria-current='true'] { color: var(--color-gold); }
+  @keyframes in { to { opacity: 1; transform: none; } }
+  @media (min-width: 64rem) {
+    .nav-desktop, .header-cta { display: block; }
+    .menu-toggle { display: none; }
+    .mobile-menu { display: none !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mobile-menu li { animation: none; opacity: 1; transform: none; } }
+</style>

@@ -1,0 +1,29 @@
+---
+import { Picture } from 'astro:assets';
+import Placeholder from './Placeholder.astro';
+
+interface Props {
+  file?: string;
+  label: string;
+  alt: string;
+  ratio?: string;
+  sizes?: string;
+  eager?: boolean;
+  tone?: '1' | '2' | '3' | 'dark';
+  class?: string;
+}
+const { file, label, alt, ratio = '4 / 5', sizes = '100vw', eager = false, tone = '1', class: cls = '' } = Astro.props;
+
+// Procura o arquivo em qualquer subpasta de src/assets/images/
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/**/*.{jpg,jpeg,png,webp,avif}');
+const key = file ? Object.keys(files).find((k) => k.endsWith('/' + file)) : undefined;
+const img = key ? (await files[key]()).default : null;
+---
+<div class:list={['photo', cls]} style={`aspect-ratio:${ratio}`} data-photo>
+  {img ? (
+    <Picture src={img} alt={alt} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding={eager ? 'sync' : 'async'} />
+  ) : (
+    <Placeholder label={label} tone={tone} />
+  )}
+</div>

@@ -1,0 +1,77 @@
+---
+import { ChevronLeft, ChevronRight, X } from '@lucide/astro';
+import { gallery, categories } from '../../data/gallery';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Photo from '../ui/Photo.astro';
+const ratios = { feature: '4 / 5', tall: '2 / 3', wide: '4 / 3', square: '1 / 1' } as const;
+const tones = ['1', '2', '3', '2', '1', '3'] as const;
+const cats = categories.filter((c) => c.id === 'todos' || gallery.some((g) => g.category === c.id));
+const catLabel = Object.fromEntries(categories.map((c) => [c.id, c.label]));
+---
+<section id="portfolio" class="section gallery" aria-labelledby="portfolio-title">
+  <div class="container-x">
+    <div class="head">
+      <SectionHeading eyebrow="Portfólio">
+        <span id="portfolio-title">Beleza que ganha forma em <em>cada detalhe.</em></span>
+        <Fragment slot="sub">Conheça alguns dos trabalhos e estilos que fazem parte do universo Studio Portilho.</Fragment>
+      </SectionHeading>
+      <div class="filters" role="group" aria-label="Filtrar portfólio por categoria" data-reveal>
+        {cats.map((c, i) => <button type="button" class="chip" data-filter={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>{c.label}</button>)}
+      </div>
+    </div>
+
+    <ul class="g-grid" id="gallery-grid">
+      {gallery.map((g, i) => (
+        <li class="g-item" data-cat={g.category} data-item>
+          <figure>
+            <button type="button" class="g-btn" data-open aria-label={`Ampliar imagem: ${g.alt}`}>
+              <Photo file={g.file} label={g.label} alt={g.alt} ratio={ratios[g.size]} tone={tones[i % tones.length]} sizes="(min-width: 64rem) 30vw, 48vw" />
+              <span class="cap"><span>{catLabel[g.category]}</span></span>
+            </button>
+            {g.caption && <figcaption class="sr-only">{g.caption}</figcaption>}
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <p class="empty" id="gallery-empty" hidden>Nenhum trabalho nesta categoria por enquanto.</p>
+  </div>
+
+  <dialog id="lightbox" class="lightbox dark-surface" aria-label="Visualização ampliada do portfólio">
+    <button type="button" class="lb-close" data-lb-close aria-label="Fechar visualização"><X size={22} stroke-width={1.5} aria-hidden="true" /></button>
+    <button type="button" class="lb-nav prev" data-lb-prev aria-label="Imagem anterior"><ChevronLeft size={26} stroke-width={1.25} aria-hidden="true" /></button>
+    <div class="lb-stage" data-lb-stage></div>
+    <button type="button" class="lb-nav next" data-lb-next aria-label="Próxima imagem"><ChevronRight size={26} stroke-width={1.25} aria-hidden="true" /></button>
+    <p class="lb-count" data-lb-count aria-live="polite"></p>
+  </dialog>
+</section>
+<style>
+  .head { display: flex; flex-direction: column; gap: 2.5rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); max-width: 52rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .chip { min-height: 2.6rem; padding: .45rem 1.2rem; border: 1px solid color-mix(in srgb, var(--color-ink) 28%, transparent); border-radius: 999px; background: transparent; font: inherit; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: background .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease); }
+  .chip:hover { border-color: var(--color-ink); }
+  .chip[aria-pressed='true'] { background: var(--color-ink); color: var(--color-ivory); border-color: var(--color-ink); }
+  .g-grid { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: .75rem; }
+  .g-item { break-inside: avoid; margin-bottom: .75rem; }
+  .g-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; position: relative; overflow: hidden; text-align: left; font: inherit; color: inherit; }
+  .g-btn :global(.photo) { transition: transform 1.1s var(--ease); }
+  .g-btn:hover :global(.photo), .g-btn:focus-visible :global(.photo) { transform: scale(1.045); }
+  .cap { position: absolute; inset: auto 0 0 0; padding: 2.5rem .9rem .8rem; background: linear-gradient(transparent, rgba(23,21,20,.6)); color: var(--color-ivory); font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease), transform .5s var(--ease); pointer-events: none; }
+  .g-btn:hover .cap, .g-btn:focus-visible .cap { opacity: 1; transform: none; }
+  .empty { padding: 3rem 0; color: var(--color-ink-soft); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (min-width: 48rem) { .g-grid { columns: 3; column-gap: 1.25rem; } .g-item { margin-bottom: 1.25rem; } }
+  @media (min-width: 80rem) { .g-grid { column-gap: 1.75rem; } .g-item { margin-bottom: 1.75rem; } }
+
+  .lightbox { border: 0; padding: 0; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; background: rgba(15, 13, 12, .96); color: var(--color-ivory); }
+  .lightbox[open] { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .5rem; padding: 4.5rem .5rem 3.5rem; animation: lb .5s var(--ease); }
+  .lightbox::backdrop { background: rgba(15, 13, 12, .9); }
+  @keyframes lb { from { opacity: 0; } }
+  .lb-stage { display: grid; place-items: center; height: 100%; min-height: 0; }
+  .lb-stage :global(.photo) { height: 100%; max-height: 100%; width: auto; max-width: 100%; }
+  .lb-stage :global(.photo img) { width: auto; max-width: 100%; max-height: 100%; }
+  .lb-close, .lb-nav { width: 3rem; height: 3rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(245, 241, 234, .3); background: transparent; color: inherit; cursor: pointer; transition: background .4s var(--ease), color .4s var(--ease); }
+  .lb-close:hover, .lb-nav:hover { background: var(--color-gold); color: var(--color-ink); }
+  .lb-close { position: absolute; top: 1rem; right: 1rem; }
+  .lb-count { position: absolute; bottom: 1rem; left: 0; right: 0; text-align: center; font-size: .72rem; letter-spacing: .24em; color: var(--color-taupe); margin: 0; }
+  @media (min-width: 48rem) { .lightbox[open] { padding: 4.5rem 2rem 4rem; gap: 1.5rem; } }
+</style>

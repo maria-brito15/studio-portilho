@@ -1,0 +1,41 @@
+---
+import { slots } from '../../data/images';
+import { team } from '../../data/team';
+import Photo from '../ui/Photo.astro';
+---
+<section id="sobre" class="section" aria-labelledby="sobre-title">
+  <div class="container-x grid">
+    <div class="copy">
+      <p class="label" data-reveal>O Studio</p>
+      <h2 id="sobre-title" class="display-l" data-split>Um espaço para você se <em>sentir bem.</em></h2>
+      <p class="lead" data-reveal>No Studio Portilho, cada pessoa tem seu próprio estilo. Nosso propósito é oferecer um espaço dedicado à beleza e ao cuidado, valorizando a individualidade de cada cliente.</p>
+      <p class="note" data-reveal>Salão de beleza em Lourdes, Belo Horizonte, com atendimento para mulheres, homens e crianças.</p>
+      {team.length > 0 && (
+        <ul class="team" data-reveal>
+          {team.map((m) => <li><strong>{m.name}</strong><span>{m.role}</span></li>)}
+        </ul>
+      )}
+    </div>
+    <div class="photos">
+      <div class="p1" data-image-reveal><Photo {...slots.ambiente} ratio="4 / 5" sizes="(min-width: 64rem) 36vw, 80vw" /></div>
+      <div class="p2" data-image-reveal><Photo {...slots.equipe} ratio="1 / 1" sizes="(min-width: 64rem) 20vw, 50vw" tone="3" /></div>
+    </div>
+  </div>
+</section>
+<style>
+  .grid { display: grid; gap: 4rem; align-items: center; }
+  .copy { display: flex; flex-direction: column; gap: 1.75rem; align-items: flex-start; }
+  .note { font-size: .92rem; color: var(--color-ink-soft); border-left: 1px solid var(--color-gold); padding-left: 1rem; max-width: 30rem; }
+  .team { list-style: none; padding: 0; display: grid; gap: .5rem; }
+  .team li { display: flex; flex-direction: column; } .team span { font-size: .85rem; color: var(--color-ink-soft); }
+  .photos { position: relative; padding-bottom: 4rem; }
+  .p1 { width: 82%; margin-left: auto; }
+  .p2 { position: absolute; width: 46%; left: 0; bottom: 0; border: .6rem solid var(--color-ivory); }
+  @media (min-width: 64rem) {
+    .grid { grid-template-columns: repeat(12, 1fr); gap: 0 2rem; }
+    .copy { grid-column: 1 / 6; }
+    .photos { grid-column: 7 / 13; padding-bottom: 6rem; }
+    .p1 { width: 78%; }
+    .p2 { width: 42%; border-width: .9rem; }
+  }
+</style>

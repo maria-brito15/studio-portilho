@@ -1,0 +1,82 @@
+---
+import { services } from '../../data/services';
+import { whatsappHref } from '../../utils/whatsapp';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Photo from '../ui/Photo.astro';
+import { ArrowUpRight } from '@lucide/astro';
+const [hair, ...rest] = services;
+const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+const tones = { 'sobrancelhas': '2', 'maos-pes': '3', 'cosmeticos': 'dark' } as const;
+---
+<section id="servicos" class="section" aria-labelledby="servicos-title">
+  <div class="container-x">
+    <div class="head">
+      <SectionHeading eyebrow="Serviços">
+        <span id="servicos-title">Beleza e cuidado em <em>cada detalhe.</em></span>
+        <Fragment slot="sub">Encontre os cuidados que combinam com você.</Fragment>
+      </SectionHeading>
+    </div>
+
+    <div class="layout">
+      <article class="card hair" data-reveal>
+        <a class="media" href={whatsappHref(hair.waMessage)} {...ext(whatsappHref(hair.waMessage))} tabindex="-1" aria-hidden="true">
+          <Photo {...hair.image} ratio="4 / 5" sizes="(min-width: 64rem) 55vw, 92vw" />
+        </a>
+        <div class="body">
+          <span class="num">{hair.number}</span>
+          <h3 class="display-m">{hair.title}</h3>
+          <p>{hair.text}</p>
+          <ul class="aud" aria-label="Públicos atendidos">{hair.audiences?.map((a) => <li>{a}</li>)}</ul>
+          <a class="link-arrow" href={whatsappHref(hair.waMessage)} {...ext(whatsappHref(hair.waMessage))}>{hair.cta} <ArrowUpRight size={16} stroke-width={1.5} aria-hidden="true" /></a>
+        </div>
+      </article>
+
+      <div class="side">
+        {rest.map((s) => (
+          <article class:list={['card', 'mini', s.id === 'cosmeticos' && 'dark-surface']} data-reveal>
+            <div class="media"><Photo {...s.image} ratio="1 / 1" sizes="(min-width: 64rem) 20vw, 40vw" tone={tones[s.id as keyof typeof tones]} /></div>
+            <div class="body">
+              <span class="num">{s.number}</span>
+              <h3 class="display-m">{s.title}</h3>
+              <p>{s.text}</p>
+              <a class="link-arrow" href={whatsappHref(s.waMessage)} {...ext(whatsappHref(s.waMessage))}>{s.cta} <ArrowUpRight size={16} stroke-width={1.5} aria-hidden="true" /></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .head { margin-bottom: clamp(3rem, 6vw, 5rem); max-width: 46rem; }
+  .layout { display: grid; gap: 1.5rem; }
+  .card { position: relative; }
+  .card .media { display: block; overflow: hidden; }
+  .card .media :global(.photo) { transition: transform 1.2s var(--ease); }
+  .card:hover .media :global(.photo) { transform: scale(1.04); }
+  .body { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+  .num { font-size: .72rem; letter-spacing: .22em; color: var(--color-gold-deep); }
+  .body p { color: var(--color-ink-soft); max-width: 28rem; margin: 0; }
+  .hair .body { padding-top: 1.75rem; }
+  .aud { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .aud li { border: 1px solid color-mix(in srgb, var(--color-ink) 28%, transparent); border-radius: 999px; padding: .3rem 1rem; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+  .side { display: grid; gap: 1.5rem; align-content: start; }
+  .mini { display: grid; grid-template-columns: 38% 1fr; gap: 1.25rem; align-items: center; padding: 1rem; background: var(--color-white); }
+  .mini .body { gap: .6rem; }
+  .mini .display-m { font-size: 1.8rem; }
+  .mini p { font-size: .92rem; }
+  .mini.dark-surface { background: var(--color-ink); color: var(--color-ivory); }
+  .mini.dark-surface p { color: #cfc6ba; }
+  .mini.dark-surface .num { color: var(--color-gold); }
+  .mini.dark-surface .link-arrow:hover { color: var(--color-gold); }
+  @media (min-width: 64rem) {
+    .layout { grid-template-columns: repeat(12, 1fr); gap: 2rem; align-items: stretch; }
+    .hair { grid-column: 1 / 8; }
+    .hair .media :global(.photo) { aspect-ratio: 1 / 1 !important; }
+    .hair .body { display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; row-gap: .9rem; }
+    .hair .body > :not(.num) { grid-column: 2; } .hair .body .num { grid-row: 1; padding-top: .9rem; }
+    .side { grid-column: 8 / 13; grid-template-rows: repeat(3, 1fr); gap: 1.25rem; }
+    .mini { grid-template-columns: 34% 1fr; padding: 1rem 1.25rem 1rem 1rem; }
+  }
+  @media (max-width: 26rem) { .mini { grid-template-columns: 1fr; } .mini .media { max-width: 12rem; } }
+</style>

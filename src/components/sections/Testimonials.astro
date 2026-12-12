@@ -1,0 +1,46 @@
+---
+import { testimonials } from '../../data/testimonials';
+import SectionHeading from '../ui/SectionHeading.astro';
+const hasReal = testimonials.length > 0;
+const empties = [0, 1, 2];
+---
+<section id="depoimentos" class="section" aria-labelledby="dep-title">
+  <div class="container-x">
+    <div class="head">
+      <SectionHeading eyebrow="Depoimentos">
+        <span id="dep-title">Quem conhece, <em>compartilha.</em></span>
+      </SectionHeading>
+    </div>
+    <ul class="list">
+      {hasReal
+        ? testimonials.map((t, i) => (
+            <li class="quote" style={`--o:${i % 3}`} data-reveal>
+              <span class="mark" aria-hidden="true">“</span>
+              <blockquote><p>{t.quote}</p></blockquote>
+              <p class="by"><strong>{t.author}</strong>{t.source && <span> · {t.source}</span>}</p>
+            </li>
+          ))
+        : empties.map((i) => (
+            <li class="quote empty" style={`--o:${i}`} data-reveal>
+              <span class="mark" aria-hidden="true">“</span>
+              <p class="ph-text">[ADICIONAR DEPOIMENTO REAL]</p>
+              <p class="by">[ADICIONAR NOME AUTORIZADO] · [ORIGEM DO DEPOIMENTO]</p>
+            </li>
+          ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+  .quote { background: var(--color-white); padding: 2rem 1.75rem 1.75rem; display: flex; flex-direction: column; gap: 1.25rem; position: relative; }
+  .mark { font-family: var(--font-display); font-size: 5rem; line-height: .6; color: var(--color-gold); height: 2rem; }
+  blockquote { margin: 0; } blockquote p { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.25; margin: 0; }
+  .by { margin: auto 0 0; font-size: .8rem; letter-spacing: .08em; color: var(--color-ink-soft); }
+  .empty { background: transparent; border: 1px dashed color-mix(in srgb, var(--color-ink) 35%, transparent); min-height: 15rem; }
+  .ph-text { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; margin: 0; }
+  @media (min-width: 56rem) {
+    .list { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: start; }
+    .quote:nth-child(3n+2) { margin-top: 3rem; }
+  }
+</style>

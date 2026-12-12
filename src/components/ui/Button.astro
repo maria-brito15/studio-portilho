@@ -1,0 +1,11 @@
+---
+import { ArrowRight } from '@lucide/astro';
+interface Props { href: string; variant?: 'primary' | 'ghost' | 'light' | 'ghost-light'; size?: 'md' | 'sm'; arrow?: boolean; class?: string }
+const { href, variant = 'primary', size = 'md', arrow = true, class: cls = '' } = Astro.props;
+const external = href.startsWith('http');
+const v = { primary: '', ghost: 'btn-ghost', light: 'btn-light', 'ghost-light': 'btn-ghost-light' }[variant];
+---
+<a href={href} class:list={['btn', v, size === 'sm' && 'btn-sm', cls]} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+  <slot />
+  {arrow && <ArrowRight size={16} stroke-width={1.5} aria-hidden="true" />}
+</a>

@@ -1,0 +1,19 @@
+/* Estado inicial só quando JS está ativo (sem JS o conteúdo permanece visível) */
+.js [data-reveal] { opacity: 0; transform: translateY(28px); }
+.js [data-reveal='fade'] { transform: none; }
+.js [data-split] .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .16em 0.04em .14em; margin: -.16em -.04em -.14em; }
+.js [data-split] .w > span { display: inline-block; transform: translateY(110%); }
+.js [data-image-reveal] { clip-path: inset(0 0 100% 0); }
+.js [data-hero-in] { opacity: 0; transform: translateY(24px); }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes float-y { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.spin-slow { animation: spin-slow 34s linear infinite; }
+.float-y { animation: float-y 7s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal], .js [data-split] .w > span, .js [data-image-reveal], .js [data-hero-in] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .spin-slow, .float-y { animation: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}

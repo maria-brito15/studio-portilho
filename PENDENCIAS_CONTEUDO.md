@@ -1,0 +1,44 @@
+# Pendências de conteúdo
+
+Tudo abaixo hoje aparece como placeholder. Nada foi inventado.
+
+## 1. Fotografias (`src/assets/images/`)
+| Item | Uso no site | Arquivo / onde atualizar | Formato recomendado |
+|---|---|---|---|
+| Foto principal do Studio | Hero | `hero.jpg` | Vertical 4:5, ≥ 1600×2000 |
+| Foto do ambiente | Seção "Um espaço para você…" | `ambiente.jpg` | Vertical 4:5, ≥ 1400px de largura |
+| Foto da equipe | Seção institucional | `equipe.jpg` | Quadrada 1:1, ≥ 1200px |
+| Atendimento | Seção Experiência | `experiencia.jpg` | 4:5, ≥ 1400px |
+| Trabalho de cabelo | Card Cabelo | `cabelo.jpg` (`services.ts`) | 1:1, ≥ 1600px |
+| Sobrancelhas | Card Sobrancelhas | `sobrancelhas.jpg` | 1:1, ≥ 800px |
+| Manicure/pedicure | Card Mãos e pés | `maos-pes.jpg` | 1:1, ≥ 800px |
+| Cosméticos (card) | Card Cosméticos | `cosmeticos-servico.jpg` | 1:1, ≥ 800px |
+| Cosméticos | Seção Cosméticos | `cosmeticos.jpg` | 5:6, ≥ 1200px |
+| Portfólio (8 placeholders) | Galeria | `src/data/gallery.ts` → `file` | Verticais 2:3 / 4:5, quadradas e 4:3, ≥ 1200px; só trabalhos autorizados |
+| Imagem OG (compartilhamento) | Redes sociais | a criar + meta em `BaseLayout.astro` | 1200×630 |
+| Logotipo oficial | Header/footer (hoje wordmark em texto) | `Header.astro`, `Footer.astro` | SVG |
+
+## 2. Informações comerciais
+- Domínio definitivo (canonical/sitemap) → variável `SITE_URL` / Netlify.
+- Confirmar se **coloração e transformações** são oferecidas e ter fotos adequadas → itens `coloracao` em `gallery.ts`.
+
+## 3. Contatos e redes sociais (`src/config/business.ts`)
+- `[PREENCHER NÚMERO DO WHATSAPP]` → `whatsappNumber` (ativa todos os botões e o JSON-LD `telephone`).
+- `[PREENCHER LINK DO INSTAGRAM]` → `instagramUrl` (footer, contato, JSON-LD `sameAs`).
+
+## 4. Serviços e preços (`src/data/services.ts`)
+- `[ADICIONAR DESCRIÇÃO DO SERVIÇO]` detalhada, se desejado, e procedimentos específicos confirmados.
+- `[ADICIONAR PREÇO, SE DISPONÍVEL]` — hoje não exibido.
+
+## 5. Profissionais (`src/data/team.ts`)
+- `[ADICIONAR NOME DO PROFISSIONAL]`, função e foto. Lista vazia = bloco oculto.
+
+## 6. Depoimentos e avaliações (`src/data/testimonials.ts`)
+- `[ADICIONAR DEPOIMENTO REAL]` com autorização, nome e origem. Não há notas/estrelas.
+
+## 7. Cosméticos
+- `[ADICIONAR MARCAS DE COSMÉTICOS]` — linha pendente na seção Cosméticos (`Cosmetics.astro`) e fotos reais dos produtos.
+
+## 8. Horários e localização
+- `[CONFIRMAR HORÁRIOS DE FUNCIONAMENTO]` → `openingHours` (também alimenta JSON-LD).
+- Endereço e mapa já configurados (mapa incorporado sem API; link do Google Maps gerado do endereço). Coordenadas não informadas.

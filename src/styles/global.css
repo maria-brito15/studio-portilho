@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './animations.css';
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--color-ivory); color: var(--color-ink);
+    font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.65;
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
+  }
+  img { max-width: 100%; display: block; }
+  ::selection { background: var(--color-gold); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-terracotta-deep); outline-offset: 3px; border-radius: 2px; }
+  .on-dark :focus-visible, .dark-surface :focus-visible { outline-color: var(--color-gold); }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; line-height: 1.02; letter-spacing: -0.015em; }
+}
+
+.container-x { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section-y); position: relative; }
+.skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 100; background: var(--color-ink); color: var(--color-ivory); padding: .75rem 1.25rem; transition: top .2s; }
+.skip-link:focus { top: 1rem; }
+
+/* tipografia editorial */
+.label { font-size: .72rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--color-ink-soft); display: inline-flex; align-items: center; gap: .9rem; }
+.label::before { content: ''; width: 2.25rem; height: 1px; background: var(--color-gold); }
+.dark-surface .label { color: var(--color-taupe); }
+.display-xl { font-size: clamp(4.4rem, 11.5vw, 10.5rem); line-height: .9; letter-spacing: -.035em; font-weight: 400; }
+.display-l { font-size: clamp(2.5rem, 6vw, 5.25rem); line-height: .98; font-weight: 400; }
+.display-m { font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.04; }
+.display-xl em, .display-l em, .display-m em { font-style: italic; font-weight: 400; color: var(--color-terracotta-deep); }
+.dark-surface .display-l em, .dark-surface .display-m em { color: var(--color-gold); }
+.lead { font-size: clamp(1.05rem, 1.4vw, 1.2rem); color: var(--color-ink-soft); max-width: 34rem; }
+.dark-surface .lead { color: #cfc6ba; }
+.spark { display: block; width: 3.5rem; height: 3px; background: var(--spark); border-radius: 2px; }
+
+/* botões */
+.btn {
+  --bg: var(--color-ink); --fg: var(--color-ivory); --bd: var(--color-ink);
+  display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3.1rem;
+  padding: .85rem 1.7rem; background: var(--bg); color: var(--fg); border: 1px solid var(--bd);
+  font-size: .8rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
+  position: relative; overflow: hidden; isolation: isolate; cursor: pointer; border-radius: 999px;
+  transition: color .45s var(--ease), border-color .45s var(--ease), transform .45s var(--ease);
+}
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--color-gold); transform: translateY(101%); transition: transform .5s var(--ease); border-radius: inherit; }
+.btn:hover { color: var(--color-ink); border-color: var(--color-gold); transform: translateY(-2px); }
+.btn:hover::before { transform: translateY(0); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn svg { transition: transform .45s var(--ease); }
+.btn:hover svg { transform: translateX(4px); }
+.btn-ghost { --bg: transparent; --fg: var(--color-ink); --bd: color-mix(in srgb, var(--color-ink) 35%, transparent); }
+.btn-light { --bg: var(--color-ivory); --fg: var(--color-ink); --bd: var(--color-ivory); }
+.btn-ghost-light { --bg: transparent; --fg: var(--color-ivory); --bd: color-mix(in srgb, var(--color-ivory) 40%, transparent); }
+.btn-sm { min-height: 2.6rem; padding: .6rem 1.3rem; font-size: .72rem; }
+.link-arrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .78rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; padding-bottom: .35rem; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size .5s var(--ease); }
+.link-arrow:hover { background-size: 35% 1px; }
+.link-arrow svg { transition: transform .45s var(--ease); }
+.link-arrow:hover svg { transform: translateX(5px); }
+
+/* placeholder de imagem */
+.ph { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--color-ink-soft);
+  background:
+    radial-gradient(120% 90% at 20% 10%, rgba(255,255,255,.55), transparent 55%),
+    radial-gradient(90% 70% at 90% 100%, rgba(182,106,83,.22), transparent 60%),
+    linear-gradient(160deg, #E4DACB, #CDBFAB); }
+.ph[data-tone='2'] { background: radial-gradient(110% 80% at 80% 0%, rgba(255,255,255,.5), transparent 55%), radial-gradient(90% 70% at 0% 100%, rgba(185,154,104,.35), transparent 60%), linear-gradient(200deg, #E9DFD0, #D3C3AB); }
+.ph[data-tone='3'] { background: radial-gradient(100% 80% at 50% 0%, rgba(255,255,255,.45), transparent 55%), linear-gradient(170deg, #D9CDBB, #BBAA93); }
+.ph[data-tone='dark'] { color: #cfc6ba; background: radial-gradient(90% 70% at 80% 0%, rgba(185,154,104,.28), transparent 60%), linear-gradient(170deg, #2a2623, #171514); }
+.ph::before { content: ''; position: absolute; inset: clamp(.6rem, 2%, 1.1rem); border: 1px solid color-mix(in srgb, currentColor 30%, transparent); pointer-events: none; }
+.ph-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; padding: 1.5rem; text-align: center; }
+.ph-mark { font-family: var(--font-display); font-style: italic; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; color: var(--color-gold-deep); opacity: .75; }
+.ph[data-tone='dark'] .ph-mark { color: var(--color-gold); }
+.ph-label { font-size: .64rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; max-width: 18ch; line-height: 1.6; }
+.ph-hint { font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.photo { position: relative; overflow: hidden; background: var(--color-sand); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
