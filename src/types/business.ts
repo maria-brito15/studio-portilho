@@ -1,4 +1,5 @@
 export type Category = 'feminino' | 'masculino' | 'infantil' | 'coloracao';
+export type Variant = 'hero' | 'hair' | 'brows' | 'nails' | 'cosmetics' | 'ambient' | 'team';
 
 export interface OpeningHoursEntry {
   /** Ex.: "Segunda a sexta" */
@@ -20,8 +21,10 @@ export interface Business {
   whatsappNumber: string;
   /** URL completa do perfil. Vazio = não configurado. */
   instagramUrl: string;
-  /** null = ainda não confirmado. */
+  /** null = ainda não confirmado (a seção/linha não é exibida). */
   openingHours: OpeningHoursEntry[] | null;
+  /** Marcas confirmadas. Vazio = a seção de cosméticos só aparece se houver foto. */
+  cosmeticsBrands: string[];
 }
 
 export interface Service {
@@ -31,18 +34,18 @@ export interface Service {
   text: string;
   cta: string;
   waMessage: string;
-  image: { file: string; label: string; alt: string };
+  variant: Variant;
+  /** Arquivo em src/assets/images/. Ausente = composição gráfica da marca. */
+  image: { file: string; alt: string };
   audiences?: string[];
 }
 
 export interface GalleryItem {
   id: string;
-  /** Nome do arquivo dentro de src/assets/images/gallery/. Vazio = placeholder. */
+  /** Arquivo em src/assets/images/gallery/. Ausente = item não é exibido quando já há fotos reais. */
   file?: string;
-  label: string;
   alt: string;
   category: Category;
-  /** Proporção/destaque no grid editorial. */
   size: 'tall' | 'wide' | 'square' | 'feature';
   caption?: string;
   order: number;

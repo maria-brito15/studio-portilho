@@ -1,0 +1,68 @@
+---
+import { business, fullAddress, mapsLink, mapsEmbed, messages } from '../../config/business';
+import { whatsappHref, hasWhatsApp, bookingCta } from '../../utils/whatsapp';
+const cta = bookingCta();
+const ext = cta.external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+<section id="contato" class="block ct" aria-labelledby="contato-title">
+  <div class="wrap">
+    <div class="ct__top">
+      <h2 id="contato-title" class="ct__title" data-split>{hasWhatsApp ? 'Vamos marcar o seu horário?' : 'Venha nos conhecer.'}</h2>
+      <div class="ct__lead">
+        <p class="lead">Estamos aqui para ajudar você a valorizar seu estilo e ressaltar sua beleza.</p>
+        <a href={cta.href} class="btn" {...ext}>{cta.label}</a>
+      </div>
+    </div>
+    <div class="ct__grid">
+      <dl class="ct__info">
+        <div>
+          <dt>Endereço</dt>
+          <dd class="ct__addr">{business.address}<br />{business.neighborhood}, {business.city} - {business.state}<br />CEP {business.postalCode}
+            <br /><a class="arrow-link" href={mapsLink} target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a></dd>
+        </div>
+        <div>
+          <dt>WhatsApp</dt>
+          <dd>{hasWhatsApp
+            ? <a class="arrow-link" href={whatsappHref(messages.general)} target="_blank" rel="noopener noreferrer">Enviar mensagem</a>
+            : <span class="ph-field">[PREENCHER NÚMERO DO WHATSAPP]</span>}</dd>
+        </div>
+        <div>
+          <dt>Instagram</dt>
+          <dd>{business.instagramUrl
+            ? <a class="arrow-link" href={business.instagramUrl} target="_blank" rel="noopener noreferrer">Ver perfil</a>
+            : <span class="ph-field">[PREENCHER LINK DO INSTAGRAM]</span>}</dd>
+        </div>
+        <div>
+          <dt>Horários</dt>
+          <dd>{business.openingHours
+            ? business.openingHours.map((h) => <span class="ct__hr"><strong>{h.days}</strong> {h.hours}</span>)
+            : <span class="ph-field">[CONFIRMAR HORÁRIOS DE FUNCIONAMENTO]</span>}</dd>
+        </div>
+      </dl>
+      <div class="ct__map">
+        <iframe title={`Mapa: ${fullAddress}`} src={mapsEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" width="800" height="600"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .ct__top { display: grid; grid-template-columns: minmax(0, 1fr);  gap: 2rem; margin-bottom: clamp(2.5rem, 6vw, 5rem); align-items: end; }
+  .ct__title { font-size: clamp(1.8rem, 8.6vw, 3.8rem); font-weight: 800; letter-spacing: -.055em; line-height: .88; text-transform: uppercase; text-wrap: balance; }
+  .ct__lead { display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+  @media (min-width: 48rem) { .ct__lead { flex-direction: row; align-items: center; justify-content: space-between; gap: 3rem; } }
+  .ct__grid { display: grid; grid-template-columns: minmax(0, 1fr);  gap: 2.5rem; }
+  dl { margin: 0; border-top: 2px solid var(--color-plum); }
+  dl > div { display: grid; gap: .4rem 2rem; padding-block: 1.25rem; border-bottom: 2px solid var(--color-plum); }
+  dt { font-family: var(--font-display); font-weight: 800; }
+  dd { margin: 0; }
+  .ct__addr { font-size: 1.25rem; line-height: 1.5; } .ct__addr .arrow-link { margin-top: .9rem; font-size: 1rem; }
+  .ct__hr { display: block; } .ct__hr strong { display: inline-block; min-width: 9rem; }
+  .ct__map { position: relative; min-height: 22rem; border: 2px solid var(--color-plum); border-radius: 4px; box-shadow: 8px 8px 0 var(--color-coral); background: var(--color-sand); overflow: hidden; }
+  .ct__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(.8) contrast(.95); }
+  @media (min-width: 48rem) { dl > div { grid-template-columns: 9rem 1fr; } }
+  @media (min-width: 48rem) { .ct__title { font-size: clamp(3.8rem, 7vw, 7rem); } }
+  @media (min-width: 64rem) {
+    .ct__grid { grid-template-columns: 5fr 7fr; column-gap: 4rem; align-items: stretch; }
+    .ct__map { min-height: 32rem; }
+  }
+</style>

@@ -1,20 +1,19 @@
 # Pendências de conteúdo
 
-Tudo abaixo hoje aparece como placeholder. Nada foi inventado.
+Tudo abaixo hoje aparece como composição gráfica da marca ou campo `[ADICIONAR …]`. Nada foi inventado.
 
 ## 1. Fotografias (`src/assets/images/`)
 | Item | Uso no site | Arquivo / onde atualizar | Formato recomendado |
 |---|---|---|---|
-| Foto principal do Studio | Hero | `hero.jpg` | Vertical 4:5, ≥ 1600×2000 |
-| Foto do ambiente | Seção "Um espaço para você…" | `ambiente.jpg` | Vertical 4:5, ≥ 1400px de largura |
-| Foto da equipe | Seção institucional | `equipe.jpg` | Quadrada 1:1, ≥ 1200px |
-| Atendimento | Seção Experiência | `experiencia.jpg` | 4:5, ≥ 1400px |
+| Foto principal do Studio | Hero (recortada em arco) | `hero.jpg` | Vertical 4:5, ≥ 1600×2000 |
+| Foto do ambiente | Sobre (arco) | `ambiente.jpg` | Vertical ~4:5, ≥ 1400px de largura |
+| Foto da equipe | Sobre (círculo) | `equipe.jpg` | Quadrada 1:1, ≥ 1200px |
 | Trabalho de cabelo | Card Cabelo | `cabelo.jpg` (`services.ts`) | 1:1, ≥ 1600px |
 | Sobrancelhas | Card Sobrancelhas | `sobrancelhas.jpg` | 1:1, ≥ 800px |
 | Manicure/pedicure | Card Mãos e pés | `maos-pes.jpg` | 1:1, ≥ 800px |
 | Cosméticos (card) | Card Cosméticos | `cosmeticos-servico.jpg` | 1:1, ≥ 800px |
 | Cosméticos | Seção Cosméticos | `cosmeticos.jpg` | 5:6, ≥ 1200px |
-| Portfólio (8 placeholders) | Galeria | `src/data/gallery.ts` → `file` | Verticais 2:3 / 4:5, quadradas e 4:3, ≥ 1200px; só trabalhos autorizados |
+| Portfólio | Galeria | `src/data/gallery.ts` → `file` (pasta `src/assets/images/gallery/`) | Verticais 2:3 / 4:5, quadradas e 4:3, ≥ 1200px; só trabalhos autorizados. Com ao menos 1 foto, só itens com foto aparecem |
 | Imagem OG (compartilhamento) | Redes sociais | a criar + meta em `BaseLayout.astro` | 1200×630 |
 | Logotipo oficial | Header/footer (hoje wordmark em texto) | `Header.astro`, `Footer.astro` | SVG |
 

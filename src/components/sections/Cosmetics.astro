@@ -1,27 +1,31 @@
 ---
+import { business, messages } from '../../config/business';
 import { slots } from '../../data/images';
-import { messages } from '../../config/business';
-import { whatsappHref } from '../../utils/whatsapp';
-import Button from '../ui/Button.astro';
-import Photo from '../ui/Photo.astro';
+import { whatsappHref, hasWhatsApp, serviceCta } from '../../utils/whatsapp';
+import Visual from '../graphics/Visual.astro';
+const brands = business.cosmeticsBrands;
+const ext = hasWhatsApp ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 ---
-<section id="cosmeticos" class="section" aria-labelledby="cos-title">
-  <div class="container-x"><div class="grid">
-    <div class="visual" data-image-reveal><Photo {...slots.cosmeticos} ratio="5 / 6" tone="3" sizes="(min-width: 64rem) 45vw, 90vw" /></div>
-    <div class="copy">
-      <p class="label" data-reveal>Cosméticos</p>
-      <h2 id="cos-title" class="display-l" data-split>Cuide de você <em>também em casa.</em></h2>
-      <p class="lead" data-reveal>Conheça os cosméticos disponíveis no Studio Portilho e encontre produtos para complementar sua rotina de cuidados.</p>
-      <p class="pending" data-reveal>Marcas e linhas: [ADICIONAR MARCAS DE COSMÉTICOS]</p>
-      <div data-reveal><Button href={whatsappHref(messages.cosmetics)}>Consultar disponibilidade</Button></div>
+<section id="cosmeticos" class="block cs" aria-labelledby="cos-title">
+  <div class="wrap cs__in">
+    <div class="cs__art" data-mask><Visual {...slots.cosmeticos} variant="cosmetics" ratio="5 / 6" sizes="(min-width: 64rem) 40vw, 90vw" /></div>
+    <div class="cs__copy">
+      <p class="kicker">Cosméticos</p>
+      <h2 id="cos-title" class="h2" data-split>Cuide de você <em>também em casa.</em></h2>
+      <p class="lead">Conheça os cosméticos disponíveis no Studio Portilho e encontre produtos para complementar sua rotina de cuidados.</p>
+      {brands.length > 0
+        ? <ul class="cs__brands" aria-label="Marcas">{brands.map((b) => <li>{b}</li>)}</ul>
+        : <p class="ph-field">[ADICIONAR MARCAS DE COSMÉTICOS]</p>}
+      <a class="btn" href={whatsappHref(messages.cosmetics)} {...ext}>{serviceCta('Consultar disponibilidade')}</a>
     </div>
-  </div></div>
+  </div>
 </section>
 <style>
-  .grid { display: grid; gap: 3rem; align-items: center; background: var(--color-sand); padding: clamp(1.25rem, 4vw, 3.5rem); }
-  .copy { display: flex; flex-direction: column; gap: 1.6rem; align-items: flex-start; }
-  .pending { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; border: 1px dashed color-mix(in srgb, var(--color-ink) 40%, transparent); padding: .5rem .9rem; color: var(--color-ink-soft); margin: 0; }
-  @media (min-width: 64rem) {
-    .grid { grid-template-columns: 5fr 6fr; gap: 5rem; padding-right: 5rem; }
-  }
+  .cs { background: var(--color-sand); }
+  .cs__in { display: grid; grid-template-columns: minmax(0, 1fr);  gap: 2.5rem; align-items: center; }
+  .cs__copy { display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+  .cs__art { border-radius: 4px; overflow: hidden; }
+  .cs__brands { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .cs__brands li { border: 2px solid var(--color-plum); padding: .3rem .9rem; font-weight: 700; border-radius: 4px; }
+  @media (min-width: 64rem) { .cs__in { grid-template-columns: 5fr 6fr; column-gap: 6rem; } }
 </style>

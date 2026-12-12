@@ -2,7 +2,7 @@ import type { Business } from '../types/business';
 
 /**
  * ÚNICA fonte das informações comerciais.
- * Campos vazios / null aparecem no site como estados "a preencher" e nunca
+ * Campos vazios / null fazem o site omitir a informação (ou adaptar o CTA) e nunca
  * geram links falsos. Veja PENDENCIAS_CONTEUDO.md.
  */
 export const business: Business = {
@@ -23,6 +23,9 @@ export const business: Business = {
 
   // [CONFIRMAR HORÁRIOS DE FUNCIONAMENTO] — ex.: [{ days: 'Terça a sexta', hours: '09h às 19h' }]
   openingHours: null,
+
+  // Marcas de cosméticos confirmadas, ex.: ['Marca A', 'Marca B']. Vazio = seção dedicada oculta (a menos que haja foto).
+  cosmeticsBrands: [],
 };
 
 export const fullAddress = `${business.address}, ${business.neighborhood}, ${business.city} - ${business.state}, ${business.postalCode}`;

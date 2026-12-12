@@ -1,41 +1,54 @@
 ---
+import { business } from '../../config/business';
 import { slots } from '../../data/images';
 import { team } from '../../data/team';
-import Photo from '../ui/Photo.astro';
+import Visual from '../graphics/Visual.astro';
+const pillars = [
+  { n: '01', t: 'Seu estilo', d: 'Valorizar a individualidade e respeitar o estilo de cada pessoa.' },
+  { n: '02', t: 'Seu cuidado', d: 'Oferecer um espaço dedicado à beleza e ao bem-estar.' },
+  { n: '03', t: 'Sua experiência', d: 'Criar um atendimento acolhedor e profissional.' },
+];
 ---
-<section id="sobre" class="section" aria-labelledby="sobre-title">
-  <div class="container-x grid">
-    <div class="copy">
-      <p class="label" data-reveal>O Studio</p>
-      <h2 id="sobre-title" class="display-l" data-split>Um espaço para você se <em>sentir bem.</em></h2>
-      <p class="lead" data-reveal>No Studio Portilho, cada pessoa tem seu próprio estilo. Nosso propósito é oferecer um espaço dedicado à beleza e ao cuidado, valorizando a individualidade de cada cliente.</p>
-      <p class="note" data-reveal>Salão de beleza em Lourdes, Belo Horizonte, com atendimento para mulheres, homens e crianças.</p>
+<section id="sobre" class="block" aria-labelledby="sobre-title">
+  <div class="wrap ab">
+    <div class="ab__copy">
+      <p class="kicker">O Studio</p>
+      <h2 id="sobre-title" class="h2" data-split>Cada pessoa tem o seu jeito. A gente <em>ressalta.</em></h2>
+      <p class="lead">O Studio Portilho fica em {business.neighborhood}, em {business.city}, e atende mulheres, homens e crianças. Nosso propósito é oferecer um espaço dedicado à beleza e ao cuidado, valorizando a individualidade de cada cliente.</p>
       {team.length > 0 && (
-        <ul class="team" data-reveal>
-          {team.map((m) => <li><strong>{m.name}</strong><span>{m.role}</span></li>)}
-        </ul>
+        <ul class="ab__team" aria-label="Equipe">{team.map((m) => <li><strong>{m.name}</strong><span>{m.role}</span></li>)}</ul>
       )}
     </div>
-    <div class="photos">
-      <div class="p1" data-image-reveal><Photo {...slots.ambiente} ratio="4 / 5" sizes="(min-width: 64rem) 36vw, 80vw" /></div>
-      <div class="p2" data-image-reveal><Photo {...slots.equipe} ratio="1 / 1" sizes="(min-width: 64rem) 20vw, 50vw" tone="3" /></div>
+    <div class="ab__art">
+      <div class="ab__main arch" data-mask><Visual {...slots.ambiente} variant="ambient" ratio="4 / 5.2" sizes="(min-width: 64rem) 36vw, 80vw" /></div>
+      <div class="ab__round" data-mask><Visual {...slots.equipe} variant="team" ratio="1 / 1" sizes="(min-width: 64rem) 16vw, 40vw" /></div>
     </div>
+    <ol class="ab__pillars">
+      {pillars.map((p) => <li><span class="ab__n">{p.n}</span><h3>{p.t}</h3><p>{p.d}</p></li>)}
+    </ol>
   </div>
 </section>
 <style>
-  .grid { display: grid; gap: 4rem; align-items: center; }
-  .copy { display: flex; flex-direction: column; gap: 1.75rem; align-items: flex-start; }
-  .note { font-size: .92rem; color: var(--color-ink-soft); border-left: 1px solid var(--color-gold); padding-left: 1rem; max-width: 30rem; }
-  .team { list-style: none; padding: 0; display: grid; gap: .5rem; }
-  .team li { display: flex; flex-direction: column; } .team span { font-size: .85rem; color: var(--color-ink-soft); }
-  .photos { position: relative; padding-bottom: 4rem; }
-  .p1 { width: 82%; margin-left: auto; }
-  .p2 { position: absolute; width: 46%; left: 0; bottom: 0; border: .6rem solid var(--color-ivory); }
+  .ab { display: grid; grid-template-columns: minmax(0, 1fr);  gap: 3.5rem; }
+  .ab__copy { display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+  .ab__team { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  .ab__team li { display: flex; flex-direction: column; } .ab__team span { color: var(--color-plum-soft); font-size: .92rem; }
+  .ab__art { position: relative; padding-bottom: 3rem; }
+  .ab__main { width: 78%; margin-left: auto; }
+  .ab__round { position: absolute; width: 42%; left: 0; bottom: 0; border-radius: 50%; overflow: hidden; border: 6px solid var(--color-porcelain); }
+  .ab__pillars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 2px solid var(--color-plum); }
+  .ab__pillars li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1rem; padding-block: 1.5rem; border-bottom: 2px solid var(--color-plum); }
+  .ab__n { grid-row: 1 / 3; font-family: var(--font-display); font-weight: 800; color: var(--color-wine); }
+  .ab__pillars h3 { font-size: clamp(1.15rem, 5.2vw, 1.9rem); overflow-wrap: break-word; font-weight: 800; text-transform: uppercase; letter-spacing: -.045em; }
+  .ab__pillars p { margin: .4rem 0 0; color: var(--color-plum-soft); max-width: 30rem; }
   @media (min-width: 64rem) {
-    .grid { grid-template-columns: repeat(12, 1fr); gap: 0 2rem; }
-    .copy { grid-column: 1 / 6; }
-    .photos { grid-column: 7 / 13; padding-bottom: 6rem; }
-    .p1 { width: 78%; }
-    .p2 { width: 42%; border-width: .9rem; }
+    .ab { grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; row-gap: 5rem; align-items: center; }
+    .ab__copy { grid-column: 1 / 7; }
+    .ab__art { grid-column: 8 / 13; padding-bottom: 5rem; }
+    .ab__round { width: 46%; left: -18%; }
+    .ab__pillars { grid-column: 1 / 13; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--color-plum); }
+    .ab__pillars li { grid-template-columns: 1fr; border-bottom: 0; border-right: 2px solid var(--color-plum); padding: 2rem 2rem 1rem 0; margin-right: 2rem; }
+    .ab__pillars li:last-child { border-right: 0; margin-right: 0; }
+    .ab__n { grid-row: auto; margin-bottom: 1rem; }
   }
 </style>

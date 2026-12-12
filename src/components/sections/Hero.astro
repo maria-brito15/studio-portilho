@@ -1,66 +1,74 @@
 ---
 import { MapPin } from '@lucide/astro';
-import { business, messages } from '../../config/business';
+import { business } from '../../config/business';
 import { slots } from '../../data/images';
-import { whatsappHref } from '../../utils/whatsapp';
-import Button from '../ui/Button.astro';
-import Photo from '../ui/Photo.astro';
+import { bookingCta } from '../../utils/whatsapp';
+import Visual from '../graphics/Visual.astro';
+const cta = bookingCta();
+const ext = cta.external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 ---
 <section id="inicio" class="hero" aria-labelledby="hero-title">
-  <div class="container-x hero-grid">
-    <div class="hero-copy">
-      <p class="label" data-hero-in>Studio Portilho Hair Beauty · Belo Horizonte</p>
-      <h1 id="hero-title" class="display-xl" data-split data-hero>Ressalte<br />a sua <em>beleza.</em></h1>
-      <span class="spark" data-hero-in></span>
-      <p class="lead" data-hero-in>Mais do que cuidar da aparência, acreditamos na beleza de se sentir bem consigo mesmo. Encontre no Studio Portilho cuidado, atenção e um espaço para valorizar o seu estilo.</p>
-      <div class="ctas" data-hero-in>
-        <Button href={whatsappHref(messages.booking)}>Agendar atendimento</Button>
-        <Button href="#sobre" variant="ghost" arrow={false}>Conhecer o Studio</Button>
+  <div class="wrap hero__stage">
+    <div class="hero__copy">
+      <p class="kicker" data-hero-in>Salão de beleza em Lourdes, Belo Horizonte</p>
+      <h1 id="hero-title" class="hero__title" data-hero>
+        <span class="l1">Beleza,</span>
+        <span class="l2">do seu</span>
+        <span class="l3">jeito.</span>
+      </h1>
+      <p class="lead" data-hero-in>Cabelo feminino, masculino e infantil, sobrancelhas, mãos e pés e cosméticos. Um espaço para valorizar o seu estilo.</p>
+      <div class="hero__ctas" data-hero-in>
+        <a href={cta.href} class="btn" {...ext}>{cta.label}</a>
+        <a href="#servicos" class="btn btn-line">Ver os serviços</a>
       </div>
     </div>
-    <div class="hero-visual" data-hero-in>
-      <div class="frame" aria-hidden="true"></div>
-      <div class="img-wrap" data-image-reveal data-hero-img>
-        <Photo {...slots.hero} ratio="4 / 5" eager sizes="(min-width: 64rem) 40vw, 90vw" tone="2" />
+    <div class="hero__art">
+      <div class="hero__arch arch">
+        <Visual {...slots.hero} variant="hero" eager sizes="(min-width: 64rem) 46vw, 90vw" class="hero__visual" />
       </div>
-      <svg class="badge spin-slow" viewBox="0 0 120 120" aria-hidden="true">
-        <defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
-        <text><textPath href="#circ" textLength="272" lengthAdjust="spacing">LOURDES · BELO HORIZONTE ·</textPath></text>
-      </svg>
-      <span class="vertical" aria-hidden="true">Beauty editorial — Studio Portilho</span>
-    </div>
-  </div>
-  <div class="container-x">
-    <div class="strip" data-hero-in>
-      <p><MapPin size={16} stroke-width={1.5} aria-hidden="true" /> {business.address} · {business.neighborhood}, {business.city}</p>
-      <p class="aud">Feminino <i></i> Masculino <i></i> Infantil</p>
+      <p class="hero__where" data-hero-in>
+        <MapPin size={18} stroke-width={2.2} aria-hidden="true" />
+        <span><strong>{business.neighborhood}, {business.city}</strong><br />{business.address}</span>
+      </p>
     </div>
   </div>
 </section>
+
 <style>
-  .hero { padding-top: calc(var(--header-h) + 2.5rem); padding-bottom: 2.5rem; position: relative; }
-  .hero-grid { display: grid; gap: 3.25rem; align-items: center; }
-  .hero-copy { display: flex; flex-direction: column; gap: 1.75rem; align-items: flex-start; }
-  .hero-copy h1 { margin-block: .25rem; }
-  .hero-copy h1 em { display: inline-block; padding-right: .08em; }
-  .ctas { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: .5rem; }
-  .hero-visual { position: relative; margin-inline: .75rem 0; }
-  .img-wrap { position: relative; z-index: 1; }
-  .frame { position: absolute; z-index: 0; inset: -.9rem .9rem .9rem -.9rem; border: 1px solid var(--color-gold); }
-  .badge { position: absolute; z-index: 2; width: 7.5rem; height: 7.5rem; left: -2.2rem; bottom: 2.5rem; background: var(--color-ivory); border-radius: 50%; padding: .35rem; box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-gold) 60%, transparent); }
-  .badge text { font-size: 9.6px; letter-spacing: .22em; fill: var(--color-ink); font-family: var(--font-sans); }
-  .vertical { display: none; }
-  .strip { margin-top: 4rem; padding-top: 1.4rem; border-top: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; font-size: .86rem; color: var(--color-ink-soft); }
-  .strip p { display: inline-flex; align-items: center; gap: .6rem; margin: 0; }
-  .aud { letter-spacing: .16em; text-transform: uppercase; font-size: .72rem; }
-  .aud i { width: 4px; height: 4px; border-radius: 50%; background: var(--color-terracotta); display: inline-block; }
+  .hero { background: var(--color-porcelain); color: var(--color-plum); padding-top: var(--header-h); position: relative; overflow: clip; }
+  .hero__stage { display: flex; flex-direction: column-reverse; }
+  .hero__copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; padding-block: 2rem 3rem; }
+  .hero__title { font-size: var(--fs-hero); font-weight: 800; text-transform: uppercase; letter-spacing: -.055em; line-height: .86; display: flex; flex-direction: column; margin-block: .25rem; }
+  .hero__title .l3 { color: var(--color-coral); }
+  .hero__art { position: relative; margin-inline: calc(var(--gutter) * -1); background: var(--color-plum); padding: 1.5rem var(--gutter) 0; display: flex; justify-content: center; }
+  .hero__arch { width: min(78%, 22rem); aspect-ratio: 4 / 5; }
+  .hero__arch :global(.hero__visual) { width: 100%; height: 100%; }
+  .hero__where { position: absolute; left: var(--gutter); bottom: 1rem; display: flex; gap: .6rem; align-items: flex-start; background: var(--color-butter); color: var(--color-plum); padding: .7rem 1rem; font-size: .85rem; line-height: 1.35; margin: 0; max-width: 15rem; border-radius: 4px; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .5rem; }
+  .hero__art { align-items: flex-end; }
+  /* entrada do hero: CSS puro, sem esconder conteúdo se o JS falhar */
+  .hero__title > span { display: block; animation: rise .9s var(--ease) both; }
+  .hero__title .l1 { animation-delay: .05s; } .hero__title .l2 { animation-delay: .15s; } .hero__title .l3 { animation-delay: .25s; }
+  [data-hero-in] { animation: rise .8s var(--ease) both; }
+  .hero__copy [data-hero-in]:nth-of-type(1) { animation-delay: 0s; }
+  .hero__copy .lead { animation-delay: .4s; } .hero__ctas { animation-delay: .5s; } .hero__where { animation-delay: .8s; }
+  .hero__arch { animation: unmask 1.2s var(--ease) .15s both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(32px); } }
+  @keyframes unmask { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+  @media (min-width: 48rem) { .hero__arch { width: min(56%, 26rem); } .hero__where { max-width: none; } }
+
   @media (min-width: 64rem) {
-    .hero { padding-top: calc(var(--header-h) + 3rem); min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
-    .hero-grid { grid-template-columns: repeat(12, 1fr); gap: 0 2rem; }
-    .hero-copy { grid-column: 1 / 8; }
-    .hero-visual { grid-column: 8 / 13; margin: 0 0 0 1.5rem; }
-    .vertical { display: block; position: absolute; right: -2.4rem; top: 50%; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: var(--color-ink-soft); }
-    .strip { margin-top: 3rem; }
+    .hero { background: linear-gradient(90deg, var(--color-porcelain) 0 58%, var(--color-plum) 58% 100%); }
+    .hero__title { font-size: clamp(5rem, 7.8vw, 7rem); }
+    .hero__stage { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; align-items: end; min-height: calc(min(100svh, 56rem) - var(--header-h)); padding-top: 0; }
+    .hero__copy { grid-column: 1 / 8; grid-row: 1; padding-block: 3rem; align-self: center; }
+    .hero__title .l3 { padding-left: 3ch; }
+    .hero__art { grid-column: 8 / 13; grid-row: 1; background: transparent; margin: 0; padding: 0; align-self: end; justify-content: flex-end; }
+    .hero__arch { width: 100%; max-width: none; aspect-ratio: 4 / 5; max-height: calc(min(100svh, 56rem) - var(--header-h) - 3rem); margin-right: 0; }
+    .hero__where { left: -3.5rem; bottom: 3rem; }
+    .hero__copy .lead { max-width: 28rem; }
+    .hero__art { padding-top: 3rem; }
   }
-  @media (max-width: 30rem) { .badge { width: 6rem; height: 6rem; left: -1rem; } }
+  @media (min-width: 90rem) { .hero__where { left: -5rem; } }
 </style>

@@ -1,0 +1,27 @@
+---
+const items = ['Cabelo', 'Sobrancelhas', 'Mãos e pés', 'Cosméticos'];
+---
+<section class="band" aria-label="Serviços do Studio">
+  <div class="band__track">
+    {[0, 1].map((n) => (
+      <ul class="band__list" aria-hidden={n === 1 ? 'true' : undefined}>
+        {items.map((t) => <li><span>{t}</span><i aria-hidden="true"></i></li>)}
+        {items.map((t) => <li><span>{t}</span><i aria-hidden="true"></i></li>)}
+      </ul>
+    ))}
+  </div>
+</section>
+<style>
+  .band { background: var(--color-butter); color: var(--color-plum); border-block: 2px solid var(--color-plum); overflow: hidden; }
+  .band__track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+  .band__list { display: flex; flex-shrink: 0; list-style: none; margin: 0; padding: 0; }
+  .band__list li { display: flex; align-items: center; gap: 2rem; padding: 1.1rem 0 1.1rem 2rem; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 3.4vw, 2.8rem); letter-spacing: -.04em; text-transform: uppercase; white-space: nowrap; }
+  .band__list i { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--color-coral); }
+  .band:hover .band__track { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .band__track { animation: none; width: 100%; flex-wrap: wrap; }
+    .band__list[aria-hidden='true'] { display: none; }
+    .band__list { flex-wrap: wrap; justify-content: center; padding-inline: var(--gutter); }
+    .band__list li:nth-child(n+5) { display: none; }
+  }
+</style>

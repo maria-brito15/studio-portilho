@@ -8,4 +8,12 @@ export function whatsappHref(message: string = messages.general): string {
   return `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-export const external = (href: string) => href.startsWith('http');
+/** CTA principal: só promete "agendar" quando o WhatsApp está configurado. */
+export function bookingCta(message: string = messages.booking) {
+  return hasWhatsApp
+    ? { href: whatsappHref(message), label: 'Agendar atendimento', external: true }
+    : { href: '#contato', label: 'Como chegar', external: false };
+}
+
+/** Rótulo de CTA de serviço: honesto quando não há WhatsApp. */
+export const serviceCta = (label: string) => (hasWhatsApp ? label : 'Como chegar');

@@ -13,6 +13,7 @@ function setMenu(open: boolean) {
   toggle.setAttribute('aria-expanded', String(open));
   toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   menu.hidden = !open;
+  document.documentElement.style.overflow = open ? 'hidden' : '';
   if (open) header.setAttribute('data-menu', 'open');
   else header.removeAttribute('data-menu');
 }
@@ -25,8 +26,7 @@ window.matchMedia('(min-width: 64rem)').addEventListener('change', (e) => e.matc
 
 // Seção ativa
 const links = document.querySelectorAll<HTMLAnchorElement>('[data-nav]');
-const map: Record<string, string> = { experiencia: 'sobre', cosmeticos: 'servicos', depoimentos: 'portfolio' };
-const ids = ['inicio', 'sobre', 'servicos', 'portfolio', 'contato'];
+const map: Record<string, string> = { cosmeticos: 'sobre', depoimentos: 'sobre' };
 const io = new IntersectionObserver((entries) => {
   entries.forEach((en) => {
     if (!en.isIntersecting) return;
@@ -34,11 +34,15 @@ const io = new IntersectionObserver((entries) => {
     links.forEach((l) => l.setAttribute('aria-current', String(l.dataset.nav === id)));
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
-[...ids, ...Object.keys(map)].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+['inicio', 'servicos', 'portfolio', 'sobre', 'cosmeticos', 'depoimentos', 'contato'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
 
-// Botão flutuante: aparece após o hero
-const wa = document.querySelector<HTMLElement>('[data-wa-float]');
+// Barra de agendamento (mobile, só existe com WhatsApp configurado): aparece após o hero, some no contato
+const bar = document.querySelector<HTMLElement>('[data-bar]');
 const hero = document.getElementById('inicio');
-if (wa && hero) {
-  new IntersectionObserver(([en]) => wa.setAttribute('data-visible', String(!en.isIntersecting)), { threshold: 0.15 }).observe(hero);
+const contact = document.getElementById('contato');
+if (bar && hero) {
+  let heroOut = false, contactIn = false;
+  const upd = () => bar.setAttribute('data-visible', String(heroOut && !contactIn));
+  new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting; upd(); }, { threshold: 0.2 }).observe(hero);
+  if (contact) new IntersectionObserver(([e]) => { contactIn = e.isIntersecting; upd(); }, { threshold: 0.1 }).observe(contact);
 }

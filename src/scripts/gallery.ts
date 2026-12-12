@@ -7,6 +7,7 @@ const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')]
 const empty = document.getElementById('gallery-empty');
 const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
 const ease = [0.22, 1, 0.36, 1] as const;
+const lock = (on: boolean) => { document.documentElement.style.overflow = on ? 'hidden' : ''; };
 
 // ---------- Filtro ----------
 async function filter(cat: string) {
@@ -41,14 +42,14 @@ if (dialog) {
   grid?.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-open]');
     if (!btn) return;
-    current = items.filter((i) => !i.hidden);
+    current = items.filter((i) => !i.hidden && i.querySelector('[data-open]'));
     idx = current.indexOf(btn.closest<HTMLElement>('[data-item]')!);
     opener = btn;
     render();
     dialog.showModal();
-    document.documentElement.style.overflow = 'hidden';
+    lock(true);
   });
-  dialog.addEventListener('close', () => { document.documentElement.style.overflow = ''; opener?.focus(); });
+  dialog.addEventListener('close', () => { lock(false); opener?.focus(); });
   dialog.querySelector('[data-lb-close]')?.addEventListener('click', () => dialog.close());
   dialog.querySelector('[data-lb-prev]')?.addEventListener('click', () => step(-1));
   dialog.querySelector('[data-lb-next]')?.addEventListener('click', () => step(1));
