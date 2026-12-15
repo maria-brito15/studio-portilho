@@ -1,36 +1,145 @@
-# Studio Portilho Hair Beauty
+# studio-portilho
 
-Site institucional do Studio Portilho (Lourdes, Belo Horizonte): cabelo, sobrancelhas, mãos e pés e cosméticos. Página única, estática, com agendamento via WhatsApp.
+One-page estática, mobile first, para um salão de beleza em Lourdes, Belo Horizonte. Foi construída com Astro 7, TypeScript strict e Tailwind CSS 4, com agendamento via WhatsApp e deploy no Netlify.
 
-**Stack:** Astro 7 · TypeScript · Tailwind CSS 4 · Motion · Lucide · Playwright + axe-core
-**Identidade:** preto · marfim · dourado champagne, Cormorant Garamond (títulos) + DM Sans (interface), ambas locais. Paleta e tokens semânticos em `src/styles/tokens.css`.
+**Produção:** https://studioportilho.netlify.app/
+
+![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![Playwright](https://img.shields.io/badge/tests-Playwright_+_axe--core-2EAD33?logo=playwright&logoColor=white)
+![Node](https://img.shields.io/badge/node-%E2%89%A522.23-339933?logo=nodedotjs&logoColor=white)
+
+<p align="center">
+  <img src="docs/desktop.jpg" alt="Captura da página no desktop" width="760" />
+</p>
+<p align="center">
+  <img src="docs/mobile.jpg" alt="Captura da página no celular (topo)" width="260" />
+  &nbsp;
+  <img src="docs/mobile-servicos.jpg" alt="Captura da página no celular (serviços)" width="260" />
+</p>
+
+## Sumário
+
+- [Stack](#stack)
+- [Começando](#começando)
+- [Arquitetura](#arquitetura)
+- [Decisões de implementação](#decisões-de-implementação)
+- [Pipeline de imagens](#pipeline-de-imagens)
+- [SEO e metadados](#seo-e-metadados)
+- [Acessibilidade e performance](#acessibilidade-e-performance)
+- [Testes](#testes)
+- [Deploy](#deploy)
+
+## Stack
+
+| Camada | Escolha |
+|---|---|
+| Framework | [Astro 7](https://astro.build/), `output: 'static'`, sem framework de UI no cliente |
+| Linguagem | TypeScript (`strict`), validado com `astro check` |
+| Estilos | Tailwind CSS 4 via `@tailwindcss/vite`, tokens semânticos em CSS custom properties |
+| Tipografia | Cormorant Garamond e DM Sans via `@fontsource-variable`, servidas pelo próprio site |
+| Interação | [Motion](https://motion.dev/) e scripts TypeScript mínimos (menu, galeria, carrossel) |
+| Ícones | `@lucide/astro`, SVG inline renderizado no build |
+| Imagens | `astro:assets` (`<Picture>`, AVIF/WebP responsivo) e scripts próprios com `sharp` |
+| SEO | `@astrojs/sitemap`, `robots.txt` gerado, JSON-LD `@graph` |
+| Testes | Playwright (e2e) e `@axe-core/playwright` (WCAG A/AA) |
+| Hospedagem | Netlify, com headers de segurança e de cache em `netlify.toml` |
 
 ## Começando
 
-Requer Node.js ≥ 22.23.4 (ver `.nvmrc`).
-
 ```bash
+nvm use            # Node ≥ 22.23.4 (.nvmrc)
 npm install
-npm run dev       # http://localhost:4321
-npm run build     # gera dist/
-npm run check     # TypeScript
-npm run test:e2e  # Playwright + acessibilidade
+npm run dev        # http://localhost:4321
+npm run check      # astro check (tipos + diagnósticos)
+npm run build      # gera dist/
+npm run preview    # serve dist/
+npm run test:e2e   # build + Playwright + axe
 ```
 
-## Configuração
+Na primeira execução dos testes: `npx playwright install chromium`.
 
-| O quê | Onde |
+## Arquitetura
+
+```
+src/
+├── config/business.ts       # fonte única: contato, endereço, horários, mensagens do WhatsApp
+├── data/                    # conteúdo tipado, separado da apresentação
+│   ├── services.ts          #   serviços por categoria, cada um com sua mensagem de agendamento
+│   ├── gallery.ts           #   portfólio filtrável
+│   ├── studio.ts            #   fotos do carrossel "Por dentro do Studio"
+│   ├── images.ts            #   slots de imagem → arquivo + alt
+│   ├── team.ts, testimonials.ts
+├── types/business.ts        # contratos (Business, Service, GalleryItem, …)
+├── utils/
+│   ├── whatsapp.ts          # destino dos CTAs: WhatsApp → Instagram, nunca um link fictício
+│   └── images.ts            # findImage(): import.meta.glob sobre src/assets/images
+├── components/
+│   ├── graphics/            # Visual (foto ou fallback) + Graphic (composições da marca)
+│   ├── layout/              # Header, Footer, MobileBar
+│   ├── sections/            # Hero, Services, Gallery, StudioCarousel, About, Testimonials, …
+│   └── ui/Button.astro
+├── layouts/BaseLayout.astro # <head>, Open Graph, JSON-LD
+├── scripts/                 # navigation.ts, gallery.ts, carousel.ts, animations.ts
+└── styles/                  # tokens.css, global.css, animations.css
+tools/
+├── enhance-photos.mjs       # padronização e upscale das fotos de origem
+└── generate-brand-assets.mjs# OG image e ícones renderizados com as fontes do projeto
+tests/                       # site.spec.ts, seo.spec.ts, serve.mjs (servidor estático do dist/)
+```
+
+As seções leem só de `config/` e `data/`. Mudar telefone, horário ou um serviço é uma edição num único arquivo, que se reflete na UI, no JSON-LD e nas mensagens do WhatsApp.
+
+## Decisões de implementação
+
+- **Zero JS de framework no cliente.** O HTML sai pronto do build. O JavaScript enviado cobre menu mobile, filtro e lightbox da galeria, carrossel e animações de entrada, e respeita `prefers-reduced-motion`.
+- **CTAs contextuais.** Cada serviço gera um link `wa.me` com uma mensagem própria. Os rótulos dos botões são específicos ao contexto, e um teste garante que nenhum CTA aponte para um destino inválido.
+- **Fallback sem dado inventado.** Sem WhatsApp configurado, os CTAs levam ao Instagram oficial. Seções sem conteúdo confirmado mostram marcadores `[ADICIONAR …]` em vez de números ou textos fictícios.
+- **Imagem opcional por slot.** `<Visual>` procura o arquivo via `import.meta.glob`. Se ele existir, renderiza `<Picture>`. Se não, renderiza a composição gráfica da marca (`<Graphic>`), sem quebrar o layout.
+- **Galeria acessível.** Filtros são `<button aria-pressed>`. O lightbox usa `<dialog>` nativo, com navegação por setas, fechamento com ESC e devolução do foco ao elemento que o abriu.
+- **Carrossel com rolagem nativa.** `scroll-snap` com botões e teclado, sem biblioteca. O passo é calculado a partir da largura real do item.
+
+## Pipeline de imagens
+
+`tools/enhance-photos.mjs` processa `originals/` (fontes intocadas) e grava em `src/assets/images/`, de forma idempotente:
+
+1. normalização de orientação (EXIF) com `rotate()`
+2. ganhos por canal calculados das estatísticas da imagem (exposição rumo a uma luminância-alvo e balanço de cor) aplicados com `linear`
+3. saturação +7%, upscale com `lanczos3` e `sharpen` moderado
+4. JPEG mozjpeg q90 com 4:4:4. As variantes responsivas AVIF/WebP são geradas depois pelo `astro:assets`
+
+`tools/generate-brand-assets.mjs` renderiza o banner Open Graph e os ícones (favicon, apple-touch, PWA) com Playwright/Chromium e as fontes do projeto.
+
+## SEO e metadados
+
+- `<title>`, `description`, canonical e `robots`
+- Open Graph e Twitter Card completos, com dimensões e `alt` da imagem
+- JSON-LD `@graph` com `WebSite`, `WebPage` e `BeautySalon`/`LocalBusiness`: `PostalAddress`, `OpeningHoursSpecification`, `areaServed` e `hasOfferCatalog` com `Offer`/`Service` derivados de `data/services.ts`
+- `sitemap-index.xml` via `@astrojs/sitemap`, `robots.txt` gerado e `manifest.webmanifest`
+
+O domínio vem de `SITE_URL` ou da variável `URL` do Netlify. Sem domínio, canonical e sitemap são omitidos em vez de apontar para um endereço inventado.
+
+## Acessibilidade e performance
+
+- HTML semântico, um único `h1`, `aria-labelledby` por seção e link "Ir para o conteúdo"
+- Contraste AA verificado com axe, `alt` em todas as imagens e alvos de toque de pelo menos 44 px
+- Fontes self-hosted, CSS crítico inline (`inlineStylesheets: 'auto'`) e HTML comprimido
+- `/_astro/*` servido com `Cache-Control: immutable`, mais headers `nosniff`, `X-Frame-Options`, `Referrer-Policy` e `Permissions-Policy`
+
+## Testes
+
+`npm run test:e2e` gera o build e roda os testes contra o `dist/`, servido por `tests/serve.mjs`:
+
+| Suite | Cobertura |
 |---|---|
-| WhatsApp, Instagram, horários, endereço | `src/config/business.ts` |
-| Fotos (originais → tratadas) | coloque o arquivo em `originals/` e rode `node tools/enhance-photos.mjs`; o site usa `src/assets/images/` |
-| Mensagens de cada CTA do WhatsApp | `messages` em `src/config/business.ts` (e `src/data/services.ts`) |
-| Serviços e mensagens de WhatsApp | `src/data/services.ts` |
-| Portfólio | `src/data/gallery.ts` |
-| Depoimentos e equipe | `src/data/testimonials.ts`, `src/data/team.ts` |
-| Fotos | `src/assets/images/` (nomes em `src/data/images.ts`) |
-
-Sem fotos, o site usa composições gráficas da marca (`src/components/graphics/Graphic.astro`); ao adicionar o arquivo, a foto o substitui sozinha. Seções sem dados (cosméticos, depoimentos, contatos) exibem campos `[ADICIONAR …]`, e sem WhatsApp os CTAs levam ao Instagram oficial — nunca a um número ou link falso. A lista do que falta está em [`PENDENCIAS_CONTEUDO.md`](./PENDENCIAS_CONTEUDO.md).
+| `site.spec.ts` | sem erros de console e sem overflow; axe WCAG A/AA; sem rótulos técnicos de foto expostos; filtro da galeria; lightbox (abrir, navegar, ESC); menu mobile; rótulos e destinos dos CTAs; depoimentos e cosméticos; carrossel com botões |
+| `seo.spec.ts` | meta tags, OG e Twitter; OG image, ícones, manifest, robots e sitemap acessíveis; JSON-LD válido e coerente; hierarquia de headings e `alt` |
 
 ## Deploy
 
-Netlify: build `npm run build`, publish `dist` (já em `netlify.toml`). O domínio vem da variável `URL` do Netlify, usada em canonical, sitemap e `robots.txt`; localmente, defina `SITE_URL`.
+Netlify, com build `npm run build` e pasta `dist/` (veja `netlify.toml`). O site é 100% estático, sem funções nem fallback SPA.
+
+---
+
+Desenvolvido por [Maria Brito](https://mariabdev.netlify.app/) · pbrito.duda@gmail.com
