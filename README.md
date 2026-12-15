@@ -1,14 +1,16 @@
-# studio-portilho
+# Studio Portilho
+
+**Português** · [English](README.en.md)
 
 One-page estática, mobile first, para um salão de beleza em Lourdes, Belo Horizonte. Foi construída com Astro 7, TypeScript strict e Tailwind CSS 4, com agendamento via WhatsApp e deploy no Netlify.
-
-**Produção:** https://studioportilho.netlify.app/
 
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Playwright](https://img.shields.io/badge/tests-Playwright_+_axe--core-2EAD33?logo=playwright&logoColor=white)
 ![Node](https://img.shields.io/badge/node-%E2%89%A522.23-339933?logo=nodedotjs&logoColor=white)
+
+**Demo:** https://studioportilho.netlify.app/
 
 <p align="center">
   <img src="docs/desktop.jpg" alt="Captura da página no desktop" width="760" />
@@ -21,9 +23,10 @@ One-page estática, mobile first, para um salão de beleza em Lourdes, Belo Hori
 
 ## Sumário
 
-- [Stack](#stack)
-- [Começando](#começando)
-- [Arquitetura](#arquitetura)
+- [Funcionalidades](#funcionalidades)
+- [Tecnologias](#tecnologias)
+- [Como executar](#como-executar)
+- [Estrutura do projeto](#estrutura-do-projeto)
 - [Decisões de implementação](#decisões-de-implementação)
 - [Pipeline de imagens](#pipeline-de-imagens)
 - [SEO e metadados](#seo-e-metadados)
@@ -31,7 +34,15 @@ One-page estática, mobile first, para um salão de beleza em Lourdes, Belo Hori
 - [Testes](#testes)
 - [Deploy](#deploy)
 
-## Stack
+## Funcionalidades
+
+- Serviços de cabelo, sobrancelhas, mãos e pés e cosméticos, cada um com sua mensagem de agendamento no WhatsApp
+- Galeria com filtro por categoria e lightbox
+- Carrossel com fotos do espaço
+- Depoimentos, endereço, horários e contato
+- Menu próprio para celular
+
+## Tecnologias
 
 | Camada | Escolha |
 |---|---|
@@ -46,10 +57,12 @@ One-page estática, mobile first, para um salão de beleza em Lourdes, Belo Hori
 | Testes | Playwright (e2e) e `@axe-core/playwright` (WCAG A/AA) |
 | Hospedagem | Netlify, com headers de segurança e de cache em `netlify.toml` |
 
-## Começando
+## Como executar
 
 ```bash
-nvm use            # Node ≥ 22.23.4 (.nvmrc)
+git clone https://github.com/maria-brito15/studio-portilho.git
+cd studio-portilho
+nvm use            # Node 24 (.nvmrc); mínimo 22.23.4
 npm install
 npm run dev        # http://localhost:4321
 npm run check      # astro check (tipos + diagnósticos)
@@ -60,7 +73,7 @@ npm run test:e2e   # build + Playwright + axe
 
 Na primeira execução dos testes: `npx playwright install chromium`.
 
-## Arquitetura
+## Estrutura do projeto
 
 ```
 src/
@@ -142,4 +155,4 @@ Netlify, com build `npm run build` e pasta `dist/` (veja `netlify.toml`). O site
 
 ---
 
-Desenvolvido por [Maria Brito](https://mariabdev.netlify.app/) · pbrito.duda@gmail.com
+Desenvolvido por [Maria Brito](https://mariabdev.netlify.app/)
