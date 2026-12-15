@@ -1,7 +1,14 @@
 ---
+import { Mail, ArrowUpRight } from '@lucide/astro';
 import { business, mapsLink, messages } from '../../config/business';
 import { contactLink, linkAttrs } from '../../utils/whatsapp';
 const year = new Date().getFullYear();
+// Crédito de quem desenvolveu o site
+const dev = {
+  email: 'pbrito.duda@gmail.com',
+  portfolio: 'https://mariabdev.netlify.app/',
+  mailto: 'mailto:pbrito.duda@gmail.com?subject=' + encodeURIComponent('Quero um site para o meu negócio') + '&body=' + encodeURIComponent('Oi, Maria! Vi o site do Studio Portilho e quero um site assim. Meu negócio é: '),
+};
 const cta = contactLink(messages.booking);
 const nav = [['Serviços', '#servicos'], ['Portfólio', '#portfolio'], ['Sobre', '#sobre'], ['Contato', '#contato']];
 ---
@@ -19,9 +26,20 @@ const nav = [['Serviços', '#servicos'], ['Portfólio', '#portfolio'], ['Sobre',
       </address>
     </div>
     <p class="ft__mark" aria-hidden="true">Portilho</p>
+    <aside class="dev" aria-labelledby="dev-title">
+      <div class="dev__txt">
+        <p class="dev__kicker">Site feito por <a href={dev.portfolio} target="_blank" rel="noopener noreferrer">Maria Brito</a></p>
+        <h2 id="dev-title" class="dev__title">Quer um site assim para o seu negócio?</h2>
+        <p class="dev__lead">Sites sob medida, rápidos e pensados primeiro para o celular, com WhatsApp integrado e prontos para aparecer no Google.</p>
+      </div>
+      <div class="dev__cta">
+        <a class="btn" href={dev.mailto}><Mail size={20} stroke-width={2.2} aria-hidden="true" /> Pedir orçamento</a>
+        <a class="dev__mail" href={dev.mailto}>{dev.email}</a>
+        <a class="dev__port" href={dev.portfolio} target="_blank" rel="noopener noreferrer">Ver portfólio <ArrowUpRight size={16} stroke-width={2.2} aria-hidden="true" /></a>
+      </div>
+    </aside>
     <div class="ft__bottom">
       <p>© {year} {business.name}</p>
-      <p>Desenvolvido por <a class="ft__dev" href="https://mariabdev.netlify.app/" target="_blank" rel="noopener noreferrer">Maria Brito</a></p>
       <a href="#inicio">Voltar ao topo ↑</a>
     </div>
   </div>
@@ -37,6 +55,17 @@ const nav = [['Serviços', '#servicos'], ['Portfólio', '#portfolio'], ['Sobre',
   .ft__mark { font-family: var(--font-display); font-weight: 600; letter-spacing: -.02em; font-size: 15.5vw; line-height: .8; margin: 3rem 0 2rem -.02em; color: color-mix(in srgb, var(--color-gold) 62%, var(--color-brand-black)); user-select: none; white-space: nowrap; }
   .ft__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: .9rem; color: color-mix(in srgb, var(--color-ivory) 75%, transparent); }
   .ft__bottom p { margin: 0; }
-  .ft__dev { text-decoration: underline !important; text-underline-offset: 3px; color: var(--color-gold-soft); }
+  .ft__bottom { align-items: center; }
+  .dev { margin: 0 0 2rem; padding: 1.5rem; border-radius: 4px; background: var(--bg-dark-alt); border: 1px solid var(--border-on-dark); display: grid; gap: 1.4rem; }
+  .dev__kicker { margin: 0 0 .5rem; font-size: .9rem; color: var(--text-secondary-on-dark); }
+  .ft .dev__kicker a { display: inline; padding: 0; color: var(--color-gold-soft); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .dev__title { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.05; margin: 0 0 .6rem; color: var(--text-on-dark); }
+  .dev__lead { margin: 0; color: var(--text-secondary-on-dark); max-width: 34rem; }
+  .dev__cta { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; }
+  .ft .dev__cta .btn { display: inline-flex; margin-bottom: .6rem; width: 100%; padding: .9rem 1.6rem; }
+  .ft .dev__cta .btn:hover { color: var(--action-text); }
+  .dev__mail { color: var(--color-gold-soft); font-weight: 600; word-break: break-all; }
+  .ft .dev__port { display: inline-flex; align-items: center; gap: .3rem; color: var(--text-secondary-on-dark); }
+  @media (min-width: 48rem) { .dev { grid-template-columns: 1fr auto; align-items: center; padding: 2rem 2.2rem; } .ft .dev__cta .btn { width: auto; } }
   @media (min-width: 56rem) { .ft__row { grid-template-columns: 1.4fr 1fr 1.2fr; } .ft { padding-bottom: 3rem; } .ft__mark { } }
 </style>
