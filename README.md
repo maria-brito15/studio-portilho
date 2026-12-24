@@ -155,4 +155,4 @@ Netlify, com build `npm run build` e pasta `dist/` (veja `netlify.toml`). O site
 
 ---
 
-Desenvolvido por [Maria Brito](https://mariabdev.netlify.app/)
+Desenvolvido por [Maria Brito](https://dudabrito.netlify.app/)
