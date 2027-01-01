@@ -5,28 +5,23 @@ import { contactLink, linkAttrs } from '../../utils/whatsapp';
 import Visual from '../graphics/Visual.astro';
 const brands = business.cosmeticsBrands;
 const cta = contactLink(messages.cosmetics);
-const ext = linkAttrs(cta);
 ---
 <section id="cosmeticos" class="block cs" aria-labelledby="cos-title">
-  <div class="wrap cs__in">
-    <div class="cs__art" data-mask><Visual {...slots.cosmeticos} variant="cosmetics" ratio="5 / 6" sizes="(min-width: 64rem) 40vw, 90vw" /></div>
+  <div class="wrap cs__in on-dark">
     <div class="cs__copy">
-      <p class="kicker">Cosméticos</p>
-      <h2 id="cos-title" class="h2" data-split>Cuide de você <em>também em casa.</em></h2>
-      <p class="lead">Shampoos, máscaras e finalizadores que a nossa equipe usa e indica. Pergunte pelo ideal para o seu tipo de cabelo.</p>
-      {brands.length > 0
-        ? <ul class="cs__brands" aria-label="Marcas">{brands.map((b) => <li>{b}</li>)}</ul>
-        : null}
-      <a class="btn" href={cta.href} {...ext}>Perguntar sobre produtos</a>
+      <h2 id="cos-title" class="h2">Leve o salão pra casa</h2>
+      <p class="lead">Shampoos, máscaras e finalizadores que a nossa equipe usa e indica. Conte como é o seu cabelo que a gente ajuda a escolher.</p>
+      {brands.length > 0 && <ul class="cs__brands" aria-label="Marcas">{brands.map((b) => <li>{b}</li>)}</ul>}
+      <a class="btn btn-light" href={cta.href} {...linkAttrs(cta)}>Perguntar sobre produtos</a>
     </div>
+    <Visual {...slots.cosmeticos} variant="cosmetics" sizes="(min-width: 48rem) 22rem, 80vw" class="cs__photo" />
   </div>
 </section>
 <style>
-  .cs { background: var(--color-sand); }
-  .cs__in { display: grid; grid-template-columns: minmax(0, 1fr);  gap: 2.5rem; align-items: center; }
-  .cs__copy { display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
-  .cs__art { border-radius: 4px; overflow: hidden; }
+  .cs__in { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--color-cherry); border-radius: var(--radius); overflow: hidden; padding: 0; max-width: min(var(--container), 100% - var(--gutter) * 2); }
+  .cs__copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.25rem; padding: clamp(1.75rem, 5vw, 4.5rem); }
+  .cs :global(.cs__photo) { margin: 0 1rem 1rem; aspect-ratio: 16 / 10; border-radius: 12px; }
   .cs__brands { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .cs__brands li { border: 2px solid var(--color-brand-black); padding: .3rem .9rem; font-weight: 700; border-radius: 4px; }
-  @media (min-width: 64rem) { .cs__in { grid-template-columns: 5fr 6fr; column-gap: 6rem; } }
+  .cs__brands li { border: 1px solid var(--border-on-dark); padding: .3rem .9rem; border-radius: 999px; }
+  @media (min-width: 48rem) { .cs__in { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); align-items: center; } .cs :global(.cs__photo) { margin: 1.5rem 1.5rem 1.5rem 0; aspect-ratio: 4 / 4.6; } }
 </style>

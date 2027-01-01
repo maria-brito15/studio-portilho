@@ -37,8 +37,9 @@ A static, mobile-first one-page site for a beauty salon in Lourdes, Belo Horizon
 ## Features
 
 - Hair, eyebrow, hand and foot, and cosmetics services, each with its own WhatsApp booking message
-- Gallery with category filter and lightbox
+- Gallery with category filter, a "view all" button and lightbox
 - Carousel with photos of the salon
+- Nail polish shelf: tapping a bottle paints the whole site, always with AA contrast
 - Testimonials, address, opening hours and contact details
 - Dedicated mobile menu
 
@@ -91,11 +92,10 @@ src/
 ├── components/
 │   ├── graphics/            # Visual (photo or fallback) + Graphic (brand compositions)
 │   ├── layout/              # Header, Footer, MobileBar
-│   ├── sections/            # Hero, Services, Gallery, StudioCarousel, About, Testimonials, …
-│   └── ui/Button.astro
+│   └── sections/            # Hero, Services, Gallery, Testimonials, About, StudioCarousel, …
 ├── layouts/BaseLayout.astro # <head>, Open Graph, JSON-LD
-├── scripts/                 # navigation.ts, gallery.ts, carousel.ts, animations.ts
-└── styles/                  # tokens.css, global.css, animations.css
+├── scripts/                 # navigation.ts, gallery.ts, carousel.ts
+└── styles/                  # tokens.css, global.css
 tools/
 ├── enhance-photos.mjs       # evens out and upscales the source photos
 └── generate-brand-assets.mjs# OG image and icons rendered with the project's fonts
@@ -106,7 +106,8 @@ Sections read only from `config/` and `data/`. Changing the phone number, openin
 
 ## Implementation decisions
 
-- **No client-side framework JavaScript.** The HTML is ready at build time. The JavaScript sent covers the mobile menu, gallery filter and lightbox, carousel and entrance animations, and respects `prefers-reduced-motion`.
+- **No client-side framework JavaScript.** The HTML is ready at build time. The JavaScript sent covers the mobile menu, gallery filter and lightbox, and the carousel, and respects `prefers-reduced-motion`. No content depends on a script to appear.
+- **Colors from the salon itself.** Black, ivory and gold come from the brand. The supporting green was measured on the Studio's walls, from the photos, and is the initial value of `--tint`, which the backgrounds and buttons derive from.
 - **Contextual CTAs.** Each service builds a `wa.me` link with its own message. Button labels are specific to their context, and a test ensures no CTA points to an invalid target.
 - **Fallback without invented data.** If WhatsApp isn't configured, CTAs lead to the official Instagram. Sections without confirmed content show `[ADICIONAR …]` markers instead of made-up numbers or text.
 - **Optional image per slot.** `<Visual>` looks for the file with `import.meta.glob`. If it exists, it renders `<Picture>`. If not, it renders the brand composition (`<Graphic>`) without breaking the layout.
@@ -146,7 +147,7 @@ The domain comes from `SITE_URL` or Netlify's `URL` variable. Without a domain, 
 
 | Suite | Coverage |
 |---|---|
-| `site.spec.ts` | no console errors and no overflow; axe WCAG A/AA; no technical photo labels exposed; gallery filter; lightbox (open, navigate, ESC); mobile menu; CTA labels and targets; testimonials and cosmetics; carousel buttons |
+| `site.spec.ts` | no console errors and no overflow; axe WCAG A/AA; no technical photo labels exposed; invitation and button visible without scrolling on mobile; gallery filter and expansion; lightbox (open, navigate, ESC); mobile menu; CTA labels and targets; testimonials and cosmetics; carousel buttons |
 | `seo.spec.ts` | meta, OG and Twitter tags; OG image, icons, manifest, robots and sitemap reachable; valid, consistent JSON-LD; heading hierarchy and `alt` |
 
 ## Deployment

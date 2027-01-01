@@ -25,3 +25,8 @@ if (track && prev && next) {
   });
   update();
 }
+
+// Listas que viram carrossel no celular: o teclado só precisa parar nelas quando há o que rolar.
+document.querySelectorAll<HTMLElement>('[data-scroll-x]').forEach((el) => {
+  new ResizeObserver(() => { el.tabIndex = el.scrollWidth > el.clientWidth ? 0 : -1; }).observe(el);
+});

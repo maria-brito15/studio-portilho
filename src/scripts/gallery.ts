@@ -13,6 +13,22 @@ const lock = (on: boolean) => { document.documentElement.style.overflow = on ? '
 const pfCta = document.querySelector<HTMLAnchorElement>('[data-pf-cta]');
 const pfHrefs: Record<string, string> | null = pfCta?.dataset.hrefs ? JSON.parse(pfCta.dataset.hrefs) : null;
 
+// A grade começa recolhida em "Todos"; o botão mostra o restante e as outras categorias aparecem inteiras.
+const all = document.getElementById('gallery-all') as HTMLButtonElement | null;
+let expanded = false;
+function collapse(cat: string) {
+  const on = !expanded && cat === 'todos' && items.length > 8;
+  grid?.toggleAttribute('data-collapsed', on);
+  if (all) all.hidden = !on;
+}
+collapse('todos');
+all?.addEventListener('click', () => {
+  const firstHidden = items.find((i) => i.offsetParent === null);
+  expanded = true;
+  collapse('todos');
+  firstHidden?.querySelector<HTMLElement>('[data-open]')?.focus();
+});
+
 async function filter(cat: string) {
   if (pfCta && pfHrefs?.[cat]) pfCta.href = pfHrefs[cat];
   chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === cat)));
@@ -20,6 +36,7 @@ async function filter(cat: string) {
   const show = items.filter((i) => (cat === 'todos' || i.dataset.cat === cat));
   if (!reduce) await Promise.all(hide.map((i) => animate(i, { opacity: 0, transform: 'scale(.96)' }, { duration: 0.3 }).finished));
   items.forEach((i) => { i.hidden = !show.includes(i); });
+  collapse(cat);
   if (empty) empty.hidden = show.length > 0;
   if (!reduce) animate(show, { opacity: [0, 1], transform: ['translateY(16px) scale(.98)', 'translateY(0px) scale(1)'] }, { duration: 0.7, delay: (i: number) => i * 0.05, ease });
 }

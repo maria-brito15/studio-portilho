@@ -14,11 +14,15 @@
   font-weight: 100 1000; font-style: normal; font-display: swap;
 }
 
-/* ── Paleta da marca (identidade preto · marfim · dourado) ───────────────── */
+/* ── Paleta: preto, marfim e dourado da marca + o verde das paredes do salão ─ */
 @theme {
   --color-brand-black: #101012;   /* identidade principal */
   --color-charcoal: #242225;      /* superfície escura secundária */
-  --color-ivory: #F7F3ED;         /* fundo claro */
+  --color-ivory: #FBF8F3;         /* fundo claro */
+  /* derivadas de --tint, o esmalte escolhido em Polish.astro (padrão: verde das paredes) */
+  --color-sage: color-mix(in srgb, var(--tint) 13%, #FBFBF0);      /* fundos de apoio */
+  --color-sage-deep: var(--tint);                                  /* ações e faixa de avaliações */
+  --color-sage-dark: color-mix(in srgb, var(--tint) 76%, black);   /* estado de interação */
   --color-brand-white: #FFFFFF;
   --color-gold: #B99A63;          /* champagne: ações e detalhes */
   --color-gold-soft: #D7C49C;     /* champagne claro */
@@ -26,6 +30,11 @@
   /* derivadas para garantir contraste AA sobre superfícies claras */
   --color-gold-ink: #85662F;      /* dourado para TEXTO sobre marfim (4,8:1) */
   --color-ink-soft: #5C554E;      /* texto secundário sobre marfim (6,6:1) */
+  /* cores dos esmaltes, em blocos grandes: cartões e faixas */
+  --color-butter: #FBE2A2;
+  --color-blush: #F9D2D0;
+  --color-lilac: #E5D8F0;
+  --color-cherry: #A3162E;
   --color-sand: #EDE6DB;          /* marfim elevado */
 
   --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, serif;
@@ -33,6 +42,7 @@
 }
 
 :root {
+  --tint: #3B4A2D;
   /* ── Tokens semânticos ─────────────────────────────────────────────────── */
   --bg-light: var(--color-ivory);
   --bg-light-alt: var(--color-sand);
@@ -47,39 +57,41 @@
   --text-secondary-on-dark: color-mix(in srgb, var(--color-ivory) 80%, transparent);
   --text-muted-on-dark: var(--color-muted);
 
-  --border: var(--color-brand-black);
-  --border-subtle: color-mix(in srgb, var(--color-brand-black) 18%, transparent);
+  --border-subtle: color-mix(in srgb, var(--color-brand-black) 14%, transparent);
   --border-on-dark: color-mix(in srgb, var(--color-ivory) 22%, transparent);
 
   --link: var(--color-brand-black);
   --link-on-dark: var(--color-gold-soft);
 
-  --action: var(--color-gold);                 /* ação primária */
-  --action-text: var(--color-brand-black);
-  --action-hover: var(--color-gold-soft);      /* estado de interação */
-  --action-border: var(--color-brand-black);
-  --action-shadow: var(--color-brand-black);
-  --action-secondary-border: var(--color-brand-black);   /* ação secundária (contorno) */
-  --action-secondary-hover-bg: var(--color-brand-black);
-  --action-secondary-hover-text: var(--color-ivory);
+  --action: var(--color-sage-deep);            /* ação primária */
+  --action-text: var(--color-brand-white);
+  --action-hover: var(--color-sage-dark);
 
   --accent: var(--color-gold);                 /* destaque dourado sobre escuro */
   --accent-ink: var(--color-gold-ink);         /* destaque dourado sobre claro (texto) */
-  --focus: var(--color-gold-ink);
-  --focus-on-dark: var(--color-gold);
+  --focus: var(--color-sage-deep);
+  --focus-on-dark: var(--color-gold-soft);
 
   /* Assinatura do logotipo do Instagram (uso mínimo: ponto da marca) */
   --gradient-signature: linear-gradient(135deg, #F4C542 0%, #F28C28 35%, #E4527A 70%, #B5379A 100%);
 
   --gutter: clamp(1.25rem, 4.2vw, 3.5rem);
-  --container: 1440px;
-  --section-y: clamp(4.5rem, 10vw, 9.5rem);
+  --container: 1240px;
+  --radius: 20px;
+  --section-y: clamp(3.25rem, 7.5vw, 7rem);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --header-h: 72px;
+  --header-h: 76px;
 
   /* escala tipográfica (serifada exige tamanhos maiores para o mesmo impacto) */
-  --fs-hero: clamp(3.2rem, 13vw, 7rem);
-  --fs-h2: clamp(2.7rem, 6.6vw, 6rem);
-  --fs-h3: clamp(2rem, 3.4vw, 3.2rem);
-  --fs-lead: clamp(1.08rem, 1.5vw, 1.3rem);
+  --fs-hero: clamp(3.7rem, 8vw, 7.1rem);
+  --fs-h2: clamp(2.8rem, 5vw, 4.3rem);
+  --fs-h3: clamp(2.05rem, 2.8vw, 2.5rem);
+  --fs-lead: clamp(1.25rem, 1.65vw, 1.45rem);
+  --fs-body: 1.1875rem;   /* 19px */
+  --fs-small: 1.0625rem;  /* 17px: o menor texto do site */
+}
+
+/* fundo de apoio mais vivo onde há cor relativa; o color-mix acima é a alternativa */
+@supports (color: oklch(from red l c h)) {
+  :root { --color-sage: oklch(from var(--tint) .935 .022 h); }
 }

@@ -33,7 +33,6 @@ export interface Business {
 
 export interface Service {
   id: string;
-  number: string;
   title: string;
   text: string;
   cta: string;

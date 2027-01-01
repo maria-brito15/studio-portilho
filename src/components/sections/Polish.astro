@@ -1,0 +1,58 @@
+---
+/**
+ * A prateleira de esmaltes do salão vira um brinquedo: tocar num vidrinho pinta o site.
+ * Todas as cores têm contraste AA com texto branco. A primeira é a padrão (--tint em tokens.css).
+ */
+const colors = [
+  { name: 'Verde parede', hex: '#3B4A2D' },
+  { name: 'Vermelho cereja', hex: '#A3162E' },
+  { name: 'Terracota', hex: '#9C4221' },
+  { name: 'Uva', hex: '#6B2A5B' },
+  { name: 'Azul noite', hex: '#243B5E' },
+];
+---
+<section class="po" aria-labelledby="po-title" data-polish hidden>
+  <div class="wrap po__in">
+    <div>
+      <h2 id="po-title">Qual vai ser a cor de hoje?</h2>
+      <p>Toque em um esmalte e pinte o site. <span class="po__now" aria-live="polite"></span></p>
+    </div>
+    <div class="po__shelf" role="group" aria-label="Cores de esmalte">
+      {colors.map((c, i) => (
+        <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={c.name} data-color={c.hex} style={`--c:${c.hex}`}>
+          <svg viewBox="0 0 48 84" aria-hidden="true">
+            <path d="M17 4h14l2 34H15z" fill="#101012" /><path d="M20 7h3l-1 28h-3z" fill="#fff" opacity=".22" />
+            <rect x="17" y="38" width="14" height="6" fill="#D7C49C" />
+            <path d="M14 44h20c7 3 10 9 10 17v13c0 5-3 8-8 8H12c-5 0-8-3-8-8V61c0-8 3-14 10-17z" fill="var(--c)" />
+            <path d="M11 56c1-4 3-6 6-7v25c-4 0-6-2-6-5z" fill="#fff" opacity=".3" />
+          </svg>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const root = document.documentElement;
+  const box = document.querySelector<HTMLElement>('[data-polish]');
+  const now = box?.querySelector('.po__now');
+  const buttons = [...(box?.querySelectorAll<HTMLButtonElement>('[data-color]') ?? [])];
+  if (box) box.hidden = false; // sem script, não há o que pintar
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    root.style.setProperty('--tint', b.dataset.color!);
+    buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    if (now) now.textContent = `${b.getAttribute('aria-label')}, ótima escolha.`;
+  }));
+</script>
+<style>
+  .po { background: var(--color-sage); transition: background .5s var(--ease); }
+  .po__in { display: grid; gap: 1.5rem; padding-block: 2.5rem 0; }
+  h2 { font-size: var(--fs-h3); text-wrap: balance; }
+  p { margin: .4rem 0 0; color: var(--text-secondary); min-height: 3.2em; }
+  .po__now { color: var(--color-sage-deep); font-weight: 600; }
+  .po__shelf { display: flex; justify-content: space-between; max-width: 26rem; border-bottom: 8px solid var(--color-gold); }
+  button { display: block; padding: .75rem .35rem 0; border: 0; background: none; cursor: pointer; }
+  svg { display: block; width: clamp(2.75rem, 13vw, 3.5rem); transition: transform .35s var(--ease); transform-origin: 50% 100%; }
+  button:hover svg { transform: rotate(-4deg); }
+  button[aria-pressed='true'] svg { transform: translateY(-12px) rotate(5deg); }
+  @media (min-width: 48rem) { .po__in { grid-template-columns: 1fr minmax(20rem, 26rem); align-items: end; } .po__in > div:first-child { padding-bottom: 2.5rem; } p { min-height: 0; } }
+</style>

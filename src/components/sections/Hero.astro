@@ -1,69 +1,66 @@
 ---
-import { MapPin } from '@lucide/astro';
-import { business, messages } from '../../config/business';
+import { Clock, MapPin, MessageCircle } from '@lucide/astro';
+import { business, mapsLink, messages } from '../../config/business';
 import { slots } from '../../data/images';
 import { contactLink, linkAttrs } from '../../utils/whatsapp';
 import Visual from '../graphics/Visual.astro';
 const cta = contactLink(messages.booking);
-const ext = linkAttrs(cta);
 ---
 <section id="inicio" class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero__stage">
+  <div class="wrap hero__in">
     <div class="hero__copy">
-      <p class="kicker" data-hero-in>Studio Portilho · Lourdes, BH</p>
-      <h1 id="hero-title" class="hero__title" data-hero>
-        <span class="l1">Beleza,</span>
-        <span class="l2">do seu</span>
-        <span class="l3">jeito.</span>
-      </h1>
-      <p class="lead" data-hero-in>Há anos cuidando de cabelos, sobrancelhas e unhas em Lourdes, com atendimento próximo e sem pressa.</p>
-      <div class="hero__ctas" data-hero-in>
-        <a href={cta.href} class="btn" {...ext}>Agende seu horário</a>
-        <a href="#servicos" class="btn btn-line">Ver serviços</a>
+      <h1 id="hero-title">Beleza, <span class="hero__l2">do <span class="hero__jeito">seu jeito.
+        {/* um fio de cabelo solto, nas cores da assinatura do logo */}
+        <svg viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="fio"><stop stop-color="#F4C542" /><stop offset=".35" stop-color="#F28C28" /><stop offset=".7" stop-color="#E4527A" /><stop offset="1" stop-color="#B5379A" /></linearGradient></defs>
+          <path pathLength="1" d="M4 20C40 4 62 6 92 17s52 12 84 1 50-12 74-2 34 10 46-4" fill="none" stroke="url(#fio)" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+        </svg></span></span></h1>
+      <p class="lead">Cabelo, sobrancelha e unha em Lourdes, com conversa boa e sem pressa.</p>
+      <div class="hero__ctas">
+        <a href={cta.href} class="btn" {...linkAttrs(cta)}><MessageCircle size={20} stroke-width={2} aria-hidden="true" /> Agende seu horário</a>
+        <a href="#servicos" class="btn btn-line only-wide">Ver serviços</a>
       </div>
+      <ul class="hero__facts">
+        {business.openingHours?.map((h) => <li><Clock size={18} stroke-width={2} aria-hidden="true" /> {h.days}, {h.hours}</li>)}
+        <li><MapPin size={18} stroke-width={2} aria-hidden="true" /> <a href={mapsLink} target="_blank" rel="noopener noreferrer">{business.address}, {business.neighborhood}</a></li>
+      </ul>
     </div>
-    <div class="hero__art">
-      <div class="hero__arch">
-        <Visual {...slots.hero} variant="hero" eager sizes="(min-width: 64rem) 46vw, 90vw" class="hero__visual" />
-      </div>
-      <p class="hero__where" data-hero-in>
-        <MapPin size={18} stroke-width={2.2} aria-hidden="true" />
-        <span><strong>{business.neighborhood}, {business.city}</strong><br />{business.address}</span>
-      </p>
-    </div>
+    <div class="hero__art"><Visual {...slots.hero} variant="hero" eager sizes="(min-width: 64rem) 33rem, 100vw" class="hero__photo" /></div>
   </div>
 </section>
 
 <style>
-  .hero { background: var(--color-ivory); color: var(--color-brand-black); padding-top: var(--header-h); position: relative; overflow: clip; }
-  .hero__stage { display: flex; flex-direction: column-reverse; }
-  .hero__copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; padding-block: 1.5rem 3rem; }
-  .hero__title { font-size: var(--fs-hero); font-weight: 700; letter-spacing: -.02em; line-height: .88; display: flex; flex-direction: column; margin-block: .25rem; }
-  .hero__title .l3 { color: var(--accent-ink); font-style: italic; font-weight: 500; }
-  .hero__art { position: relative; margin-inline: calc(var(--gutter) * -1); background: var(--color-brand-black); }
-  .hero__arch { width: 100%; aspect-ratio: 2000 / 1024; }
-  .hero__arch :global(.hero__visual) { width: 100%; height: 100%; }
-  .hero__where { position: static; display: flex; gap: .6rem; align-items: flex-start; background: var(--color-gold-soft); color: var(--color-brand-black); padding: .7rem 1rem; font-size: .9rem; line-height: 1.35; margin: 0 var(--gutter); transform: translateY(-1rem); max-width: 18rem; border-radius: 4px; }
-  .hero__ctas { display: flex; flex-direction: column; align-self: stretch; gap: .9rem; margin-top: .5rem; }
-  .hero__ctas .btn { width: 100%; justify-content: center; }
-  /* entrada do hero: CSS puro, sem esconder conteúdo se o JS falhar */
-  .hero__title > span { display: block; animation: rise .9s var(--ease) both; }
-  .hero__title .l1 { animation-delay: .05s; } .hero__title .l2 { animation-delay: .15s; } .hero__title .l3 { animation-delay: .25s; }
-  [data-hero-in] { animation: rise .8s var(--ease) both; }
-  .hero__copy [data-hero-in]:nth-of-type(1) { animation-delay: 0s; }
-  .hero__copy .lead { animation-delay: .4s; } .hero__ctas { animation-delay: .5s; } .hero__where { animation-delay: .8s; }
-  .hero__arch { animation: unmask 1.2s var(--ease) .15s both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(32px); } }
-  @keyframes unmask { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .hero { background: var(--color-sage); padding-top: var(--header-h); overflow: clip; }
+  .hero__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; padding-bottom: 2rem; }
+  .hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; animation: rise .7s var(--ease) both; }
+  h1 { font-size: var(--fs-hero); line-height: .94; letter-spacing: -.025em; text-wrap: balance; }
+  .hero__l2 { white-space: nowrap; }
+  .hero__jeito { position: relative; display: inline-block; }
+  .hero__jeito svg { position: absolute; left: 0; top: 90%; width: 100%; height: .28em; overflow: visible; }
+  .hero__jeito path { stroke-dasharray: 1; animation: fio 1.3s var(--ease) .5s both; }
+  @keyframes fio { from { stroke-dashoffset: 1; } }
+  .hero .lead { margin-top: .5rem; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: .75rem; align-self: stretch; }
+  .hero__ctas .btn { flex: 1 1 auto; }
+  .hero__facts { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; font-size: var(--fs-small); }
+  .hero__facts li { display: flex; align-items: center; gap: .6rem; min-height: 2rem; }
+  .hero__facts :global(svg) { flex: none; color: var(--color-sage-deep); }
+  .hero__facts a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 4px; padding-block: .35rem; }
+  .hero__art { order: -1; margin-inline: calc(var(--gutter) * -1); }
+  .hero :global(.hero__photo) { height: clamp(11.5rem, 34svh, 24rem); border-radius: 0 0 0 5.5rem; }
+  .hero :global(.hero__photo img) { object-position: 62% 34%; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 
-  @media (min-width: 48rem) { .hero__where { max-width: none; } .hero__ctas { flex-direction: row; flex-wrap: wrap; align-self: auto; } .hero__ctas .btn { width: auto; } }
-
+  @media (min-width: 48rem) { .hero__ctas { align-self: auto; } .hero__ctas .btn { flex: none; } }
+  @media (min-width: 48rem) and (max-width: 63.99rem) { .hero :global(.hero__photo) { max-width: 40rem; margin-left: auto; } }
   @media (min-width: 64rem) {
-    .hero__title { font-size: clamp(6rem, 11.4vw, 10.5rem); }
-    .hero__copy { padding-block: 3rem; }
-    .hero__title .l3 { padding-left: 2.8em; }
-    .hero__copy .lead { max-width: 34rem; }
-    .hero__art { margin: 0 0 3rem; border-radius: 4px; overflow: hidden; }
-    .hero__where { position: absolute; left: 1.5rem; bottom: 1.5rem; margin: 0; transform: none; }
+    .hero__in { grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); gap: clamp(2rem, 4vw, 4rem); padding-block: 3.5rem 4.5rem; align-items: center; }
+    /* a foto não passa do tamanho real do arquivo; as formas coloridas dão a presença */
+    .hero__art { order: 0; margin: 0; position: relative; }
+    .hero :global(.hero__photo) { height: 31rem; border-radius: 11rem var(--radius) var(--radius) var(--radius); }
+    .hero__art::before, .hero__art::after { content: ''; position: absolute; }
+    .hero__art::before { width: 15rem; height: 15rem; right: -3.5rem; top: -3rem; border-radius: 50%; background: var(--color-blush); }
+    .hero__art::after { z-index: 0; width: 60%; height: 9rem; left: -2rem; bottom: -2rem; border-radius: 0 0 0 5rem; background: var(--color-butter); }
+    .hero :global(.hero__photo) { z-index: 1; }
   }
 </style>

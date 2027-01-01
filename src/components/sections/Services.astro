@@ -1,104 +1,50 @@
 ---
-import { ArrowUpRight } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 import { services } from '../../data/services';
 import { contactLink, linkAttrs } from '../../utils/whatsapp';
 import Visual from '../graphics/Visual.astro';
-const [hair, brows, nails, cosm] = services;
-const link = (s: (typeof services)[number]) => { const l = contactLink(s.waMessage); return { href: l.href, label: s.cta, ext: linkAttrs(l) }; };
+// Cosméticos tem seção própria mais abaixo.
+const items = services.filter((s) => s.id !== 'cosmeticos').map((s) => ({ ...s, link: contactLink(s.waMessage) }));
 ---
 <section id="servicos" class="block" aria-labelledby="servicos-title">
   <div class="wrap">
-    <header class="sv-head">
-      <p class="kicker">Serviços</p>
-      <h2 id="servicos-title" class="h2" data-split>Do cabelo às unhas, <em>tudo num só lugar.</em></h2>
-      <p class="lead">Escolha o cuidado de hoje e fale com a gente pelo WhatsApp.</p>
+    <header class="head">
+      <h2 id="servicos-title" class="h2">Senta que a gente cuida</h2>
+      <p class="lead">Do cabelo às unhas, tudo num só lugar. Escolha o cuidado de hoje e chame no WhatsApp.</p>
     </header>
-
-    <div class="sv">
-      <article class="sv-card sv-hair on-dark">
-        <Visual {...hair.image} variant={hair.variant} ratio="5 / 4" sizes="(min-width: 64rem) 55vw, 94vw" class="sv-media" />
-        <div class="sv-body">
-          <span class="sv-num">{hair.number}</span>
-          <h3 class="sv-title sv-title--xl">{hair.title}</h3>
-          <p>{hair.text}</p>
-          <ul class="sv-aud" aria-label="Públicos atendidos">{hair.audiences?.map((a) => <li>{a}</li>)}</ul>
-          <a class="btn" href={link(hair).href} {...link(hair).ext}>{link(hair).label}</a>
-        </div>
-      </article>
-
-      {[{ s: brows, cls: 'sv-brows' }, { s: nails, cls: 'sv-nails' }].map(({ s, cls }) => (
-        <article class:list={['sv-card', 'sv-mini', cls]}>
-          <div class="sv-body">
-            <span class="sv-num">{s.number}</span>
-            <h3 class="sv-title">{s.title}</h3>
+    <ul class="sv">
+      {items.map((s) => (
+        <li class="sv__item">
+          <Visual {...s.image} variant={s.variant} sizes="(min-width: 48rem) 28vw, 32vw" class="sv__photo" />
+          <div>
+            <h3>{s.title}</h3>
             <p>{s.text}</p>
-            <a class="arrow-link" href={link(s).href} {...link(s).ext}>{link(s).label} <ArrowUpRight size={18} stroke-width={2.2} aria-hidden="true" /></a>
+            {s.audiences && <p>Atendemos {s.audiences.join(', ').toLowerCase().replace(/, ([^,]*)$/, ' e $1')}.</p>}
+            <a class="arrow-link" href={s.link.href} {...linkAttrs(s.link)}>{s.cta} <ArrowRight size={18} stroke-width={2} aria-hidden="true" /></a>
           </div>
-          <Visual {...s.image} variant={s.variant} sizes="(min-width: 64rem) 16vw, 50vw" class="sv-media" />
-        </article>
+        </li>
       ))}
-
-      <article class="sv-card sv-cosm on-wine">
-        <div class="sv-body">
-          <span class="sv-num">{cosm.number}</span>
-          <h3 class="sv-title">{cosm.title}</h3>
-          <p>{cosm.text}</p>
-          <a class="arrow-link" href={link(cosm).href} {...link(cosm).ext}>{link(cosm).label} <ArrowUpRight size={18} stroke-width={2.2} aria-hidden="true" /></a>
-        </div>
-        <Visual {...cosm.image} variant={cosm.variant} sizes="(min-width: 64rem) 50vw, 94vw" class="sv-media" />
-      </article>
-    </div>
+    </ul>
   </div>
 </section>
 
 <style>
-  .sv-head { display: flex; flex-direction: column; gap: 1.25rem; align-items: flex-start; max-width: 52rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
-  .sv { display: grid; grid-template-columns: minmax(0, 1fr);  gap: 1rem; }
-  .sv-card { position: relative; overflow: hidden; border-radius: 4px; }
-  .sv-body { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; padding: 1.1rem 1.25rem 1.35rem; }
-  .sv-body p { margin: 0; max-width: 28rem; }
-  .sv-num { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; }
-  .sv-title { font-size: var(--fs-h3); font-weight: 600; line-height: .95; }
-  .sv-mini .sv-title { font-size: clamp(1.7rem, 7vw, 2.1rem); overflow-wrap: break-word; }
-  .sv-cosm .sv-title { font-size: clamp(1.9rem, 7.5vw, 3.2rem); }
-  .sv-title--xl { font-size: clamp(2.8rem, 13vw, 6rem); line-height: .85; }
-  .sv-card :global(.visual > *) { transition: transform .9s var(--ease); }
-  .sv-card:hover :global(.visual > *) { transform: scale(1.05); }
-  .sv-hair { display: flex; flex-direction: column; }
-  .sv-hair .sv-body p { color: color-mix(in srgb, var(--color-ivory) 85%, transparent); }
-  .sv-hair .sv-num { color: var(--color-gold-soft); }
-  .sv-aud { list-style: none; margin: 0 0 .4rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .sv-aud li { border: 2px solid var(--color-gold-soft); color: var(--color-gold-soft); padding: .25rem .8rem; font-weight: 500; font-size: .92rem; border-radius: 4px; }
-  .sv-hair :global(.sv-media) { flex: 1 1 auto; aspect-ratio: 16 / 9; }
-  .sv-mini { display: flex; flex-direction: column-reverse; justify-content: space-between; }
-  .sv-brows { background: var(--color-gold); color: var(--color-brand-black); }
-  .sv-nails { background: var(--color-gold-soft); color: var(--color-brand-black); }
-  .sv-mini :global(.sv-media) { width: 100%; aspect-ratio: 16 / 9; }
-  .sv-mini .arrow-link { color: var(--color-brand-black); }
-  .sv-cosm { display: flex; flex-direction: column-reverse; }
-  .sv-cosm .sv-num { color: var(--color-gold-soft); }
-  .sv-cosm .arrow-link { color: var(--color-ivory); }
-  .sv-cosm :global(.sv-media) { aspect-ratio: 16 / 7; }
-
+  .sv { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  /* celular: foto ao lado do texto, para comparar os três serviços quase sem rolar */
+  .sv__item { display: grid; grid-template-columns: 31% minmax(0, 1fr); border-radius: var(--radius); overflow: hidden; background: var(--color-butter); }
+  .sv__item:nth-child(2) { background: var(--color-blush); }
+  .sv__item:nth-child(3) { background: var(--color-lilac); }
+  .sv__item > div:last-child { padding: 1.1rem 1rem .6rem; }
+  .sv :global(.sv__photo) { height: 100%; }
+  h3 { font-size: var(--fs-h3); margin-bottom: .35rem; }
+  .sv p { margin: 0 0 .35rem; line-height: 1.5; color: var(--color-charcoal); }
+  @media (max-width: 47.99rem) { .sv .arrow-link { white-space: nowrap; } .sv .arrow-link :global(svg) { display: none; } }
+  @media (max-width: 22rem) { .sv .arrow-link { font-size: var(--fs-small); } }
   @media (min-width: 48rem) {
-    .sv-mini { flex-direction: row-reverse; align-items: stretch; }
-    .sv-mini :global(.sv-media) { width: 38%; aspect-ratio: auto; min-height: 11rem; flex-shrink: 0; align-self: stretch; }
-    .sv-mini .sv-body { flex: 1; justify-content: flex-end; }
-    .sv-cosm { flex-direction: row; }
-    .sv-cosm .sv-body { flex: 1; justify-content: center; padding: 2rem; }
-    .sv-cosm :global(.sv-media) { width: 46%; aspect-ratio: auto; min-height: 13rem; }
-  }
-  @media (min-width: 48rem) { .sv-mini .sv-title { font-size: clamp(2.2rem, 4vw, 3rem); } }
-  @media (min-width: 80rem) {
-    .sv-mini .sv-title { font-size: clamp(2rem, 2.5vw, 2.7rem); }
-    .sv-title--xl { font-size: clamp(4rem, 6.6vw, 7rem); }
-    .sv { grid-template-columns: repeat(12, 1fr); gap: 1.25rem; }
-    .sv-hair { grid-column: 1 / 7; grid-row: 1 / 3; }
-    .sv-brows { grid-column: 7 / 13; grid-row: 1; }
-    .sv-nails { grid-column: 7 / 13; grid-row: 2; }
-    .sv-cosm { grid-column: 1 / 13; grid-row: 3; }
-    .sv-body { padding: 1.75rem; }
-    .sv-mini .sv-body { padding: 1.5rem; }
-    .sv-mini :global(.sv-media) { width: 40%; }
+    .sv { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+    .sv__item { display: flex; flex-direction: column; padding: .85rem; }
+    .sv :global(.sv__photo) { height: clamp(14rem, 24vw, 20rem); border-radius: 12px; }
+    .sv__item > div:last-child { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 1.25rem .75rem .5rem; }
+    .sv .arrow-link { margin-top: auto; }
   }
 </style>

@@ -69,7 +69,7 @@ const ld = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
-    <meta name="theme-color" content="#F7F3ED" />
+    <meta name="theme-color" content="#FBF8F3" />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -101,11 +101,6 @@ const ld = {
       <meta name="twitter:image" content={ogImage} />
       <meta name="twitter:image:alt" content={ogAlt} />
     </>)}
-    <script is:inline>
-      document.documentElement.classList.add('js');
-      // Se o script de animações não carregar, revela o conteúdo.
-      setTimeout(function () { var h = document.documentElement; if (!h.classList.contains('anim-ready')) h.classList.add('no-anim'); }, 2500);
-    </script>
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>
   <body>
@@ -113,7 +108,6 @@ const ld = {
     <slot />
     <script>
       import '../scripts/navigation';
-      import '../scripts/animations';
       import '../scripts/gallery';
       import '../scripts/carousel';
     </script>

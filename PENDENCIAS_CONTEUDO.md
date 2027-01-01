@@ -4,16 +4,16 @@ Tudo abaixo hoje aparece como composição gráfica da marca ou campo `[ADICIONA
 
 ## 1. Fotografias (`src/assets/images/`)
 
-> Já aplicadas (31 fotos enviadas): hero, ambiente, equipe, cosméticos (seção), cabelo, sobrancelhas, mãos e pés e 17 itens do portfólio em `gallery/`, organizados por `feminino-`, `masculino-`, `infantil-` e `coloracao-`. As 7 restantes estão no carrossel "Por dentro do Studio" (`studio/`, lista em `src/data/studio.ts`). Pendências: fotos de qualidade maior (as atuais têm ~500–900px), foto de cosméticos para o card de serviço e confirmação de autorização de uso das imagens de clientes, incluindo crianças.
+> Já aplicadas (31 fotos enviadas): hero, ambiente, equipe, cosméticos (seção), cabelo, sobrancelhas, mãos e pés e 17 itens do portfólio em `gallery/`, organizados por `feminino-`, `masculino-`, `infantil-` e `coloracao-`. As 7 restantes estão no carrossel "Por dentro do Studio" (`studio/`, lista em `src/data/studio.ts`). Pendências: fotos de qualidade maior (as atuais têm ~500–900px) e confirmação de autorização de uso das imagens de clientes, incluindo crianças.
 | Item | Uso no site | Arquivo / onde atualizar | Formato recomendado |
 |---|---|---|---|
-| Foto principal do Studio | Hero (recortada em arco) | `hero.jpg` | Vertical 4:5, ≥ 1600×2000 |
+| Cliente sorrindo | Hero (slot `hero` em `src/data/images.ts`) | `studio/feminino-sorrindo.jpg` | Quase quadrada, ≥ 1600px. Confirmar a autorização da cliente: a foto agora abre o site |
+| Vista da entrada | Carrossel | `hero.jpg` | Vertical 4:5, ≥ 1200px |
 | Foto do ambiente | Sobre (arco) | `ambiente.jpg` | Vertical ~4:5, ≥ 1400px de largura |
 | Foto da equipe | Sobre (círculo) | `equipe.jpg` | Quadrada 1:1, ≥ 1200px |
 | Trabalho de cabelo | Card Cabelo | `cabelo.jpg` (`services.ts`) | 1:1, ≥ 1600px |
 | Sobrancelhas | Card Sobrancelhas | `sobrancelhas.jpg` | 1:1, ≥ 800px |
 | Manicure/pedicure | Card Mãos e pés | `maos-pes.jpg` | 1:1, ≥ 800px |
-| Cosméticos (card) | Card Cosméticos | `cosmeticos-servico.jpg` | 1:1, ≥ 800px |
 | Cosméticos | Seção Cosméticos | `cosmeticos.jpg` | 5:6, ≥ 1200px |
 | Portfólio | Galeria | `src/data/gallery.ts` → `file` (pasta `src/assets/images/gallery/`) | Verticais 2:3 / 4:5, quadradas e 4:3, ≥ 1200px; só trabalhos autorizados. Com ao menos 1 foto, só itens com foto aparecem |
 | Imagem OG (compartilhamento) | Redes sociais | `public/og-image.png` (gerada por `tools/generate-brand-assets.mjs`) | 1200×630. Feita sem foto; pode trocar por uma foto real do Studio |

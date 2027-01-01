@@ -6,7 +6,7 @@ test('sem erros de console, sem rolagem horizontal e com headline', async ({ pag
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => m.type() === 'error' && !m.text().includes('maps') && errors.push(m.text()));
   await page.goto('/');
-  await expect(page.locator('h1')).toContainText(/Beleza,\s*do seu\s*jeito/i);
+  await expect(page.locator('h1')).toContainText(/Beleza,\s*do\sseu\s*jeito/i);
   expect(errors).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
 });
@@ -31,6 +31,64 @@ test('galeria filtra por categoria', async ({ page }) => {
   await expect(page.locator('[data-filter=infantil]')).toHaveAttribute('aria-pressed', 'true');
   await page.click('[data-filter=todos]');
   await expect(page.locator('[data-item]:not([hidden])')).toHaveCount(total);
+});
+
+test('galeria começa recolhida e mostra tudo no botão', async ({ page }) => {
+  await page.goto('/');
+  const visible = page.locator('[data-item]').filter({ visible: true });
+  const total = await page.locator('[data-item]').count();
+  await expect(visible).toHaveCount(8);
+  await page.click('#gallery-all');
+  await expect(visible).toHaveCount(total);
+  await expect(page.locator('#gallery-all')).toBeHidden();
+  await expect(page.locator('[data-item]').nth(8).locator('[data-open]')).toBeFocused();
+});
+
+test('no celular, convite e botão de agendar aparecem sem rolar', async ({ page }) => {
+  // 360x640: telefone pequeno, já descontadas as barras do navegador
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/');
+  await expect(page.locator('.hero__photo')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('h1')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.hero').getByRole('link', { name: 'Agende seu horário' })).toBeInViewport({ ratio: 1 });
+});
+
+test('no celular: sem rolagem lateral, acessível e com avaliações que passam com o dedo', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const quotes = page.locator('[data-scroll-x]');
+  await expect(quotes).toHaveAttribute('tabindex', '0');
+  expect(await quotes.evaluate((e) => e.scrollWidth > e.clientWidth)).toBe(true);
+  await page.waitForTimeout(1000);
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+});
+
+test('tocar em um esmalte pinta o site, sempre com contraste', async ({ page }) => {
+  await page.goto('/');
+  const cta = page.locator('.hd__cta');
+  const before = await cta.evaluate((e) => getComputedStyle(e).backgroundColor);
+  for (const b of await page.locator('[data-color]').all()) {
+    await b.click();
+    await expect(b).toHaveAttribute('aria-pressed', 'true');
+    await page.waitForTimeout(700);
+    const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
+    expect(violations.flatMap((v) => v.nodes.map((n) => n.html))).toEqual([]);
+  }
+  expect(await cta.evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe(before);
+});
+
+test('nenhum texto do site fica abaixo de 17px', async ({ page }) => {
+  for (const width of [360, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const small = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('header *, main *, footer *')]
+      .filter((e) => e.offsetParent && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim()) && parseFloat(getComputedStyle(e).fontSize) < 17)
+      .map((e) => e.textContent));
+    expect(small).toEqual([]);
+  }
 });
 
 test('lightbox abre, navega e fecha com ESC (quando há fotos reais)', async ({ page }) => {
@@ -71,18 +129,17 @@ test('CTAs: rótulos contextuais e destinos válidos (sem "Como chegar")', async
     page.getByRole('link', { name: 'Agendar cabelo' }),
     page.getByRole('link', { name: 'Agendar sobrancelhas' }),
     page.getByRole('link', { name: 'Agendar mãos e pés' }),
-    page.getByRole('link', { name: 'Consultar produtos' }),
+    page.getByRole('link', { name: 'Perguntar sobre produtos' }),
     page.getByRole('link', { name: 'Quero um visual assim' }),
     page.getByRole('link', { name: 'Fale com nossa equipe' }),
-    page.getByRole('link', { name: 'Consultar disponibilidade' }),
-    page.getByRole('link', { name: 'Quero agendar meu horário' }),
+    page.getByRole('link', { name: 'Chamar no WhatsApp' }),
   ];
   for (const c of ctas) {
     expect(await c.count()).toBeGreaterThan(0);
     expect(isContact(await contactHref(c))).toBe(true);
   }
   await expect(page.locator('.hd__cta')).toHaveText('Agendar horário');
-  await expect(page.getByRole('link', { name: 'Conheça nossos serviços' })).toHaveAttribute('href', '#servicos');
+  await expect(page.getByRole('link', { name: 'Ver serviços' })).toHaveAttribute('href', '#servicos');
   await expect(page.getByRole('link', { name: 'Ver endereço no mapa' })).toHaveAttribute('href', /google\.com\/maps/);
   await expect(page.getByRole('link', { name: 'Veja mais no Instagram' })).toHaveAttribute('href', IG);
   // Barra fixa do mobile só existe com WhatsApp configurado
